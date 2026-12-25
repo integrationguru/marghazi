@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Margazhi — printable card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Tamil:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf3e4; --paper:#f7eedc;
+    --ink:#2c1e12;   --dim:#6b5536;
+    --gold:#8c5e0e;  --gold-2:#c08a26; --deep:#6b430a;
+  }
+  @page { size: letter; margin: 0 }
+  html,body{margin:0;padding:0}
+  body{
+    width:8.5in; height:11in;
+    background:var(--cream);
+    font-family:"Inter",sans-serif; color:var(--ink);
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+
+  /* gilt double rule, the same one the page wears */
+  .frame{
+    position:absolute; inset:.42in;
+    border:2.5px solid var(--gold);
+    padding:.11in;
+  }
+  .frame::before{
+    content:""; position:absolute; inset:.11in;
+    border:1px solid var(--gold-2); opacity:.75;
+  }
+  .inner{
+    position:absolute; inset:.11in;
+    display:flex; flex-direction:column; align-items:center;
+    justify-content:center;
+    padding:.40in .5in .40in;
+    text-align:center;
+  }
+
+  .eyebrow{
+    font-size:9.5pt; letter-spacing:.34em; font-weight:500;
+    color:var(--dim); text-transform:uppercase;
+  }
+  .tamil{
+    font-family:"Noto Serif Tamil",serif; font-weight:600;
+    font-size:33pt; color:var(--deep);
+    margin:.10in 0 .02in; line-height:1.25;
+  }
+  h1{
+    font-family:"Cormorant Garamond",serif; font-weight:600;
+    font-size:46pt; letter-spacing:.13em; margin:0;
+    color:var(--gold); line-height:1;
+  }
+  .sub{
+    font-family:"Cormorant Garamond",serif; font-style:italic;
+    font-size:16.5pt; color:var(--dim); margin:.09in 0 0;
+  }
+
+  .rule{ display:flex; align-items:center; gap:.11in; margin:.17in 0 .05in; }
+  .rule i{ display:block; width:1.25in; height:1px; background:var(--gold-2); opacity:.65 }
+  .rule b{ color:var(--gold-2); font-size:11pt; line-height:1 }
+
+  /* Krishna in an arched niche */
+  .niche{
+    width:3.05in; margin:.13in 0 0;
+    border:2px solid var(--gold);
+    border-radius:1.53in 1.53in .10in .10in;
+    overflow:hidden; background:var(--paper);
+    box-shadow:0 0 0 4px var(--cream), 0 0 0 5px rgba(192,138,38,.45);
+  }
+  .niche img{ display:block; width:100%; }
+
+  .parts{
+    font-family:"Cormorant Garamond",serif; font-size:14.5pt;
+    color:var(--ink); margin:.20in 0 0; line-height:1.45;
+  }
+  .parts span{ color:var(--gold-2) }
+
+  .qrwrap{ margin:.17in 0 0; }
+  .qr{
+    width:2.35in; height:2.35in; padding:.10in;
+    background:#fff; border:1.5px solid var(--gold);
+  }
+  .qr img{ display:block; width:100%; height:100% }
+
+  .scan{
+    font-size:9pt; letter-spacing:.3em; font-weight:600;
+    color:var(--dim); margin:.11in 0 0; text-transform:uppercase;
+  }
+  .url{
+    font-family:"Cormorant Garamond",serif; font-size:14pt;
+    color:var(--deep); margin:.05in 0 0; word-break:break-all;
+  }
+
+  .foot{
+    margin-top:.24in;
+    font-family:"Noto Serif Tamil",serif;
+    font-size:12pt; color:var(--dim);
+  }
+</style>
+</head>
+<body>
+  <div class="frame"><div class="inner">
+
+    <div class="eyebrow">Margazhi 2026</div>
+    <div class="tamil">மார்கழித் திங்கள்</div>
+    <h1>MARGAZHI</h1>
+    <div class="sub">Thiruppavai &amp; Thiruvempavai</div>
+
+    <div class="rule"><i></i><b>&#10070;</b><i></i></div>
+
+    <div class="niche"><img src="krishna.png" alt="Krishna"></div>
+
+    <div class="parts">
+      Ten doors <span>&middot;</span> Brahma&rsquo;s clock <span>&middot;</span> A five-question quiz
+    </div>
+
+    <div class="qrwrap"><div class="qr"><img src="qr.svg" alt="QR code"></div></div>
+    <div class="scan">Scan to open</div>
+    <div class="url">integrationguru.github.io/marghazi</div>
+
+    <div class="foot">ஏலோர் எம்பாவாய்</div>
+
+  </div></div>
+</body>
+</html>
