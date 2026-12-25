@@ -142,6 +142,26 @@ const DEEP = [
   { label: "Today",                        ago: 0,        icon: "\u{1F4FF}" }
 ];
 
+/* Bands painted on the inner ring of the dial. Years before today;
+   `older: null` means "from the moment he woke". */
+const DIAL_BANDS = [
+  { label: "Single cells only", older: null,  younger: 539e6, tone: "band1" },
+  { label: "Animals",           older: 539e6, younger: 0,     tone: "band2" },
+  { label: "Dinosaurs",         older: 230e6, younger: 66e6,  tone: "ok"    }
+];
+
+/* The four quarters of his day, called out on the rim. */
+const DIAL_MOMENTS = [
+  { h: 6,  glyph: "\u2600\uFE0F",  label: "WAKES",
+    note: "the kalpa opens. On Earth the first complex cells are just appearing." },
+  { h: 12, glyph: "\u25C9",         label: "NOON",
+    note: "halfway through his waking day \u2014 about as far ahead as the first dinosaurs are behind." },
+  { h: 18, glyph: "\u{1F319}",      label: "SLEEPS",
+    note: "the dissolution begins. The Sun will have boiled the oceans long before." },
+  { h: 0,  glyph: "\u2726",         label: "MIDNIGHT",
+    note: "the middle of his night, and nothing of this day is left." }
+];
+
 /* ---------------- 3. Quiz ---------------- */
 const QUIZ_SECONDS = 20;
 

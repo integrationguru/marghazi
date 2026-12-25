@@ -15,6 +15,12 @@ years, one hour 360 million. The dinosaurs held it from 10:50 to 11:18. Rama is
 3 minutes ago, Krishna 51 milliseconds, Swami Chinmayananda 1.1. Today's Julian
 day number and Kali ahargana are on the same page.
 
+The dial carries the Earth's own story on an inner ring — single cells from
+the moment he woke until the Cambrian, animals from there to now, dinosaurs
+laid over them — and names the four quarters of his day on the rim: wakes at
+06:00, noon, sleeps at 18:00, midnight. A legend under the dial gives each one
+in our years. Edit `DIAL_BANDS` and `DIAL_MOMENTS` in `data.js` to change them.
+
 Each zoom strip keeps only the markers belonging to its own scale — anything
 the next strip down can hold is left to that one — so no event is listed twice
 and each strip shows what that magnification is for.

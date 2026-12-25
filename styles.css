@@ -29,6 +29,8 @@
   --ok-rgb:95,214,160; --ok-ink:#d8ffe9;  --bad-ink:#ffdcd6;
   --h1a:#fff4dc;     --h1b:#b9792a;
   --glowA:#4a1538;   --glowB:#1d2a4a;
+  --band1:#6f7fb8;   --band2:#c88bd0;
+  --dial-day:#7d6428; --dial-spent:#e8b647; --dial-night:#191334;
 }
 
 /* ---- daylight ---- */
@@ -57,6 +59,8 @@ body[data-theme="day"]{
   --bg0:#f7eedc;     --bg1:#f2e6d0;       --bg2:#ecdfc6;
   --maroon:#7a2a44;
   --ok:#227a52;      --bad:#b03c2a;
+  --band1:#4a5c96;   --band2:#9b4fa8;
+  --dial-day:#e6cb8c; --dial-spent:#a9771b; --dial-night:#2f2747;
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
@@ -296,7 +300,7 @@ code{font-size:.85em;background:rgba(var(--hi-rgb),.07);padding:.1em .4em;border
   display:flex;gap:1.6rem;align-items:center;justify-content:center;
   flex-wrap:wrap;margin-bottom:1.6rem;
 }
-#clock{width:min(340px,82vw);height:auto}
+#clock{width:min(372px,88vw);height:auto}
 .clockread{text-align:center}
 .bigtime{
   font-family:var(--serif);font-size:3rem;font-weight:600;line-height:1;
@@ -309,6 +313,27 @@ code{font-size:.85em;background:rgba(var(--hi-rgb),.07);padding:.1em .4em;border
   color:var(--ink-dim);text-align:center;max-width:52ch;margin:0 auto 2rem;
 }
 .scalenote strong{color:var(--gold)}
+
+/* ── what the dial shows ── */
+.diallegend{
+  display:grid;gap:.4rem;max-width:30rem;margin:0 auto 2rem;
+}
+.dlrow{
+  display:flex;gap:.65rem;align-items:baseline;font-size:.84rem;
+  padding:.4rem .2rem;border-bottom:1px dashed rgba(var(--gold-rgb),.2);
+}
+.dlrow .sw{
+  flex:0 0 auto;width:15px;height:9px;border-radius:3px;align-self:center;
+  border:1px solid rgba(var(--hi-rgb),.25);
+}
+.dlrow .gl{flex:0 0 auto;width:17px;text-align:center;font-size:.95rem}
+.dlrow .nm{flex:0 0 auto;min-width:5.6rem;color:var(--gold);font-weight:600}
+.dlrow .tx{flex:1;color:var(--ink);line-height:1.45}
+.dlrow .tm{flex:0 0 auto;color:var(--ink-dim);font-variant-numeric:tabular-nums;font-size:.78rem}
+@media(max-width:560px){
+  .dlrow{flex-wrap:wrap}
+  .dlrow .tx{flex:1 0 100%;padding-left:2.6rem;margin-top:.1rem}
+}
 
 /* ── zoom strips ── */
 .zoom{margin-bottom:2rem}

@@ -23,8 +23,9 @@ function palette() {
   const cs = getComputedStyle(document.body), v = n => cs.getPropertyValue(n).trim();
   return {
     gold: v("--gold"), goldRgb: v("--gold-rgb"), soft: v("--gold-soft"),
-    hi: v("--hi"), night: v("--night-2"), dim: v("--ink-dim"),
-    ok: v("--ok"), sink: v("--sink-rgb")
+    hi: v("--hi"), dim: v("--ink-dim"), ink: v("--ink"), sink: v("--sink-rgb"),
+    day: v("--dial-day"), spent: v("--dial-spent"), night: v("--dial-night"),
+    band1: v("--band1"), band2: v("--band2"), ok: v("--ok")
   };
 }
 
@@ -239,51 +240,100 @@ function drawClock() {
   const C = 200, R = 150, p = [], P = palette();
   /* noon at the top, midnight at the bottom, so his waking half is the lit half */
   const fh = h => (((h + 12) % 24) + 24) % 24 / 24;
+  const RING = R - 11, INNER = R - 34;
 
-  p.push(`<circle cx="${C}" cy="${C}" r="${R + 24}" fill="rgba(${P.sink},.10)" stroke="rgba(${P.goldRgb},.3)"/>`);
+  /* a faint plate behind the dial, with no stroke to cut through the rim labels */
+  p.push(`<circle cx="${C}" cy="${C}" r="${R + 30}" fill="rgba(${P.sink},.07)"/>`);
 
-  /* the whole turn is night; the daylight half is laid over it */
-  p.push(`<circle cx="${C}" cy="${C}" r="${R - 9}" fill="none" stroke="${P.night}" stroke-width="16"/>`);
-  p.push(`<path d="${arcPath(C, C, R - 9, fh(WAKE_H), fh(SLEEP_H))}" fill="none"
-          stroke="rgba(${P.goldRgb},.3)" stroke-width="16"/>`);
-  p.push(`<path d="${arcPath(C, C, R - 9, fh(WAKE_H), fh(NOW_H))}" fill="none"
-          stroke="rgba(${P.goldRgb},.8)" stroke-width="16"/>`);
+  /* the two halves, each painted solid so neither muddies the other */
+  p.push(`<path d="${arcPath(C, C, RING, fh(SLEEP_H), fh(WAKE_H))}" fill="none"
+          stroke="${P.night}" stroke-width="17"/>`);
+  p.push(`<path d="${arcPath(C, C, RING, fh(WAKE_H), fh(SLEEP_H))}" fill="none"
+          stroke="${P.day}" stroke-width="17"/>`);
+  /* the part of his day already spent */
+  p.push(`<path d="${arcPath(C, C, RING, fh(WAKE_H), fh(NOW_H))}" fill="none"
+          stroke="${P.spent}" stroke-width="17"/>`);
 
-  /* dinosaur era */
-  p.push(`<path d="${arcPath(C, C, R - 9, fh(NOW_H - hoursAgo(230e6)), fh(NOW_H - hoursAgo(66e6)))}"
-          fill="none" stroke="${P.ok}" stroke-opacity=".95" stroke-width="16"/>`);
+  /* what the Earth was doing, on a ring of its own */
+  DIAL_BANDS.forEach(b => {
+    const h0 = b.older === null ? WAKE_H : NOW_H - hoursAgo(b.older);
+    const h1 = NOW_H - hoursAgo(b.younger);
+    p.push(`<path d="${arcPath(C, C, INNER, fh(h0), fh(h1))}" fill="none"
+            stroke="${P[b.tone]}" stroke-width="9" stroke-linecap="butt"/>`);
+  });
 
   /* hour marks */
   for (let h = 0; h < 24; h++) {
     const f = fh(h), big = h % 6 === 0;
-    const [ax, ay] = polar(C, C, R, f), [bx, by] = polar(C, C, R - (big ? 15 : 8), f);
+    const [ax, ay] = polar(C, C, R + 3, f), [bx, by] = polar(C, C, R - 3, f);
     p.push(`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"
-            stroke="${big ? P.gold : `rgba(${P.goldRgb},.45)`}" stroke-width="${big ? 2 : 1}"/>`);
-    if (big) {
-      const [tx, ty] = polar(C, C, R - 34, f);
-      p.push(`<text x="${tx}" y="${ty + 6}" font-size="15" text-anchor="middle"
-              fill="${P.gold}" font-family="Georgia,serif">${h}</text>`);
-    }
+            stroke="${big ? P.gold : `rgba(${P.goldRgb},.45)`}" stroke-width="${big ? 2.5 : 1}"/>`);
   }
 
-  /* sunrise and sunset, called out beyond the rim */
-  const call = (h, glyph, label) => {
-    const [gx, gy] = polar(C, C, R + 16, fh(h));
-    p.push(`<text x="${gx}" y="${gy + 6}" font-size="17" text-anchor="middle">${glyph}</text>`);
-    p.push(`<text x="${gx}" y="${gy + 26}" font-size="9.5" text-anchor="middle"
-            fill="${P.dim}" font-family="sans-serif" letter-spacing="1.4">${label}</text>`);
-  };
-  call(WAKE_H,  "\u2600\uFE0F", "WAKES");
-  call(SLEEP_H, "\u{1F319}",     "SLEEPS");
+  /* the four quarters of his day, named on the rim */
+  DIAL_MOMENTS.forEach(m => {
+    const f = fh(m.h);
+    const [gx, gy] = polar(C, C, R + 15, f);
+    const [lx, ly] = polar(C, C, R + 15, f);
+    p.push(`<text x="${gx}" y="${gy + 6}" font-size="17" text-anchor="middle">${m.glyph}</text>`);
+    p.push(`<text x="${lx}" y="${ly + 24}" font-size="9.5" text-anchor="middle"
+            fill="${P.dim}" font-family="sans-serif" letter-spacing="1.3">${m.label}</text>`);
+    const [nx, ny] = polar(C, C, R - 50, f);
+    p.push(`<text x="${nx}" y="${ny + 5}" font-size="14" text-anchor="middle"
+            fill="${P.gold}" font-family="Georgia,serif">${m.h}</text>`);
+  });
+
+  /* whose clock this is */
+  p.push(`<text x="${C}" y="${C - 26}" font-size="15" text-anchor="middle"
+          fill="${P.gold}" font-family="Georgia,serif" letter-spacing="4">BRAHMA</text>`);
+  p.push(`<text x="${C}" y="${C + 34}" font-size="10" text-anchor="middle"
+          fill="${P.dim}" font-family="sans-serif" letter-spacing="1.2">YEAR 51 \u00b7 DAY 1 OF 360</text>`);
 
   /* hand */
-  const [hx, hy] = polar(C, C, R - 26, fh(NOW_H));
+  const [hx, hy] = polar(C, C, RING - 4, fh(NOW_H));
   p.push(`<line x1="${C}" y1="${C}" x2="${hx}" y2="${hy}" stroke="${P.hi}"
           stroke-width="3" stroke-linecap="round"/>`);
   p.push(`<circle cx="${C}" cy="${C}" r="6" fill="${P.gold}"/>`);
   $("#clock").innerHTML = p.join("");
 }
+
+/* ── what the dial shows, written out ── */
+function drawDialLegend() {
+  const hm = h => `${String(Math.floor(h)).padStart(2,"0")}:${String(Math.round(h % 1 * 60)).padStart(2,"0")}`;
+  const ahead = h => fmtBig(Math.round((h - NOW_H) / 12 * KALPA));
+
+  const bands = DIAL_BANDS.map(b => {
+    const h0 = b.older === null ? WAKE_H : NOW_H - hoursAgo(b.older);
+    const h1 = NOW_H - hoursAgo(b.younger);
+    const span = b.older === null
+      ? `from the moment he woke until ${fmtBig(b.younger)} years ago`
+      : b.younger === 0
+        ? `${fmtBig(b.older)} years ago, up to now`
+        : `${fmtBig(b.older)} to ${fmtBig(b.younger)} years ago`;
+    return `<div class="dlrow">
+        <span class="sw" style="background:var(--${b.tone === "ok" ? "ok" : b.tone})"></span>
+        <span class="nm">${b.label}</span>
+        <span class="tx">${span}</span>
+        <span class="tm">${hm(h0)}\u2013${hm(h1)}</span>
+      </div>`;
+  }).join("");
+
+  const moments = DIAL_MOMENTS.map(m => {
+    const when = m.h === WAKE_H ? `${fmtBig(Math.round(ELAPSED))} years ago`
+                                : `in ${ahead(m.h < WAKE_H ? m.h + 24 : m.h)} years`;
+    return `<div class="dlrow">
+        <span class="gl">${m.glyph}</span>
+        <span class="nm">${m.label}</span>
+        <span class="tx">${m.note}</span>
+        <span class="tm">${hm(m.h)} \u00b7 ${when}</span>
+      </div>`;
+  }).join("");
+
+  $("#diallegend").innerHTML = bands + moments;
+}
+
 drawClock();
+drawDialLegend();
 clockReady = true;
 
 const hh = Math.floor(NOW_H),
