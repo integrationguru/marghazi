@@ -7,17 +7,21 @@ Thiruppavai sung to Vishnu with the Thiruvempavai sung to Shiva. Door 1 opens
 first; each one unlocks the next, and an opened door keeps its card as the tile.
 Progress is remembered in the browser.
 
-**Brahma's Clock** — where today sits inside a day of Brahma, as a 24-hour dial,
-then zoomed three times. The dinosaurs get 55 minutes of his morning. Rama is
-17 seconds ago, Krishna 103 milliseconds, Swami Chinmayananda 2.2. Today's
-Julian day number and Kali ahargana are on the same page.
+**Brahma's Clock** — a 24-hour dial. A kalpa is his waking day and his night
+is another of equal length, so one full turn of the face is 8.64 billion years:
+he wakes at 06:00, works the twelve daylight hours, and sleeps the twelve dark
+ones. It is 11:28 in the morning. One second on that face is 100,000 of our
+years, one hour 360 million. The dinosaurs held it from 10:50 to 11:18. Rama is
+3 minutes ago, Krishna 51 milliseconds, Swami Chinmayananda 1.1. Today's Julian
+day number and Kali ahargana are on the same page.
 
 Then it zooms back out. The Big Bang and the formation of the Earth both
 predate this kalpa, so a second band shows the day and the two nights before
 this morning and marks where each one falls.
 
-**Quiz** — five questions on the ten cards, twenty seconds each, with a
-leaderboard. Everything a player needs is behind the doors.
+**Quiz** — five questions on the ten cards. No clock and no score kept; each
+answer comes with the reason behind it. Everything a player needs is behind the
+doors.
 
 No build step, no dependencies. Open `index.html` or serve the folder.
 
@@ -30,7 +34,6 @@ Everything editable lives in `data.js`:
 | Door titles and story text | `DOORS` |
 | First day of Margazhi | `MARGAZHI_START` |
 | Quiz questions, answers, notes | `QUESTIONS` |
-| Seconds per question | `QUIZ_SECONDS` |
 | Timeline markers | `MARKERS` |
 | Pre-kalpa events | `DEEP` |
 
@@ -39,13 +42,6 @@ Everything editable lives in `data.js`:
 The ten cards live in `images/` as `01.jpg` … `10.jpg`, portrait, roughly 4:5.
 To swap one, overwrite the file and edit the matching entry in `DOORS`. A
 missing file falls back to a numbered stand-in. See `images/README.md`.
-
-## Shared leaderboard
-
-Scores are kept per browser. To pool everyone onto one board, set
-`LEADERBOARD_URL` at the top of `app.js` to an endpoint that answers `GET` with
-`[{name, score, ts}, …]` and accepts `POST` of a single entry. A Google Apps
-Script web app backed by a sheet does the job without a server.
 
 ## Where the Big Bang falls
 
@@ -62,5 +58,10 @@ of Brahma.
 One kalpa is 4,320,000,000 years: an opening sandhya of 1,728,000 plus fourteen
 manvantaras of 306,720,000 each with a sandhi of 1,728,000. Six of those
 manvantaras are complete, we are 27 mahayugas into the seventh, and 5,128 years
-into the Kali Yuga of the 28th — 1,972,949,127 years, or 10:57:39 of a 24-hour
-day. One second of that day is 50,000 of our years.
+into the Kali Yuga of the 28th — 1,972,949,127 years elapsed, 45.67% of his
+waking day, which puts the hand at 11:28:49.
+
+Rama belongs to the Treta Yuga of the **24th** mahayuga of this manvantara, four
+back from the 28th we are in, which places him 18,149,128 years ago — three
+minutes on that face. Krishna is the end of the Dvapara of the 28th, the moment
+the Kali Yuga began.

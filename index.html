@@ -51,7 +51,9 @@
 <!-- ───────────── 2. TIME ───────────── -->
 <section id="time" class="panel">
   <p class="lede">Brahma lives a hundred years. Each of his days is a kalpa — 4.32 billion
-  of ours. We are mid-morning on the first day of his fifty-first year.</p>
+  of ours, and his night is another 4.32 billion. He wakes at six, works the twelve
+  daylight hours, and sleeps the twelve dark ones. It is late morning on the first day of
+  his fifty-first year.</p>
 
   <ol class="ladder" id="ladder"></ol>
 
@@ -64,7 +66,7 @@
     </div>
   </div>
 
-  <p class="scalenote">One second of Brahma's day = <strong>50,000</strong> of our years.
+  <p class="scalenote">One second on that face is <strong>100,000</strong> of our years.
   Everything we have a name for happens in the last tick, so the dial zooms three more times.</p>
 
   <div id="zooms"></div>
@@ -79,18 +81,12 @@
 
   <div id="quizStart" class="quizcard">
     <h2>Five questions</h2>
-    <p class="lede">Twenty seconds each. Answer fast — speed is worth as much as being right.</p>
-    <label class="namelabel" for="playerName">Your name</label>
-    <input id="playerName" maxlength="24" autocomplete="off" placeholder="e.g. Kodhai">
+    <p class="lede">No clock, no score. Every answer comes with the reason behind it.</p>
     <button class="bigbtn" id="startQuiz">Begin</button>
   </div>
 
   <div id="quizPlay" class="quizcard" hidden>
-    <div class="qhead">
-      <span id="qCount">1 / 5</span>
-      <span id="qScore">0</span>
-    </div>
-    <div class="timerbar"><i id="timerFill"></i></div>
+    <div class="qhead"><span id="qCount">1 / 5</span></div>
     <h2 id="qText"></h2>
     <div class="answers" id="answers"></div>
     <p class="qnote" id="qNote" hidden></p>
@@ -101,16 +97,9 @@
     <h2 id="doneTitle">Done</h2>
     <div class="finalscore" id="finalScore">0</div>
     <p class="muted" id="finalBreak"></p>
-    <button class="bigbtn" id="againQuiz">Play again</button>
+    <button class="bigbtn" id="againQuiz">Again</button>
   </div>
 
-  <h3 class="lbhead">Leaderboard</h3>
-  <ol class="leaderboard" id="leaderboard"></ol>
-  <p class="doorfoot">
-    <button class="linkbtn" id="clearLb">clear leaderboard</button>
-  </p>
-  <p class="muted tiny">Scores are kept in this browser. To pool everyone's scores on one
-  board, set <code>LEADERBOARD_URL</code> in <code>app.js</code>.</p>
 </section>
 
 </main>
@@ -127,13 +116,21 @@
       <p id="modalBody"></p>
     </div>
     <div class="modalnav">
-      <button class="linkbtn" id="prevDoor">← previous</button>
-      <button class="linkbtn" id="nextDoor">next →</button>
+      <button class="navbtn" id="prevDoor" aria-label="Previous door">←</button>
+      <button class="navbtn home" id="modalHome">Home</button>
+      <button class="navbtn" id="nextDoor" aria-label="Next door">→</button>
     </div>
   </div>
 </div>
 
 <footer>🪔 Margazhi · Thiruppavai &amp; Thiruvempavai</footer>
+
+<nav class="dock" id="dock" aria-label="Sections">
+  <button data-go="doors"><span class="di">⌂</span>Home</button>
+  <button data-go="time"><span class="di">◷</span>Clock</button>
+  <button data-go="quiz"><span class="di">✦</span>Quiz</button>
+  <button data-go="__top"><span class="di">↑</span>Top</button>
+</nav>
 
 <script src="data.js"></script>
 <script src="app.js"></script>
