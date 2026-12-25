@@ -125,7 +125,7 @@ const MARKERS = [
   { key:"dino_end",   label:"Dinosaurs wiped out",        ago: 66e6,   icon:"☄️" },
   { key:"primates",   label:"First primates",             ago: 55e6,   icon:"🐒" },
   { key:"hominin",    label:"First hominins",             ago: 7e6,    icon:"🚶" },
-  { key:"homo",       label:"First Homo",                 ago: 2.8e6,  icon:"🪨" },
+  { key:"homo",       label:"The first humans",           ago: 2.8e6,  icon:"🪨" },
   { key:"sapiens",    label:"Homo sapiens",               ago: 300e3,  icon:"👣" },
   { key:"rama",       label:"Lord Rama \u2014 Treta Yuga, 24th mahayuga", ago: null, icon:"\u{1F3F9}" },
   { key:"iceage",     label:"End of the last Ice Age",    ago: 11700,  icon:"🧊" },
