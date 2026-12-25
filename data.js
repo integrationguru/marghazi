@@ -1,0 +1,181 @@
+/* ---------------------------------------------------------------
+   Marghazi — content data
+   Edit this file to change text, images, quiz questions.
+   --------------------------------------------------------------- */
+
+/* First day of Tamil month Margazhi for this season.
+   Change if your panchangam says the 17th. */
+const MARGAZHI_START = "2026-12-16";
+
+/* ---------------- 1. The ten doors ---------------- */
+const DOORS = [
+  {
+    n: 1,
+    title: "One Margazhi, Two Paths",
+    tamil: "திருப்பாவை · திருவெம்பாவை",
+    img: "images/01.jpg",
+    text: `The same month, sung two ways. Vaishnavas keep Margazhi with the
+    <em>Thiruppavai</em> and Saivas with the <em>Thiruvempavai</em>. Same dawn, same cold
+    water, same thirty mornings.`
+  },
+  {
+    n: 2,
+    title: "Who Sang Them",
+    tamil: "ஆண்டாள் · மாணிக்கவாசகர்",
+    img: "images/02.jpg",
+    text: `Andal of Srivilliputhur sang the Thiruppavai as a cowherd girl longing for
+    Krishna. Manikkavacakar sang the Thiruvempavai in the voice of a young girl longing
+    for Shiva. Both took the same disguise to say the same thing.`
+  },
+  {
+    n: 3,
+    title: "How Many Songs",
+    tamil: "முப்பது · இருபது",
+    img: "images/03.jpg",
+    text: `Thirty verses in the Thiruppavai, one for each morning, part of the
+    <em>Divya Prabandham</em>. Twenty in the Thiruvempavai, joined by the ten of
+    <em>Thiruppalliyezhuchi</em>, part of the <em>Thiruvasagam</em>.`
+  },
+  {
+    n: 4,
+    title: "How They Begin",
+    tamil: "மார்கழித் திங்கள்",
+    img: "images/04.jpg",
+    text: `Andal opens with the month itself — <em>Maargazhith thingal</em>, it is Margazhi,
+    come, let us bathe. Manikkavacakar opens with what has no month —
+    <em>Aadhiyum andhamum illaa</em>, we sing of the endless Light. Are you still asleep?`
+  },
+  {
+    n: 5,
+    title: "What They Ask For",
+    tamil: "சிற்றஞ் சிறுகாலே",
+    img: "images/05.jpg",
+    text: `Verse 29 of the Thiruppavai: <em>Sitranj sirugaale</em> — let us serve you in
+    every birth. Verse 19 of the Thiruvempavai: <em>Ungaiyir pillai</em> — let our hands
+    serve only you. Neither asks for anything else.`
+  },
+  {
+    n: 6,
+    title: "What Is Offered",
+    tamil: "அக்காரவடிசல் · களி",
+    img: "images/06.jpg",
+    text: `Akkaravadisal — rice, milk, jaggery and ghee — goes to Krishna on the twenty-seventh
+    day, Koodaravalli. Thiruvathirai Kali, rice and jaggery, goes to Shiva on Arudra Darshan.`
+  },
+  {
+    n: 7,
+    title: "The Great Festival",
+    tamil: "வைகுண்ட ஏகாதசி · ஆருத்ரா",
+    img: "images/07.jpg",
+    text: `Vaikunta Ekadasi, 20 December 2026 — the gate of Vaikunta opens and the crowd walks
+    through it. Arudra Darshan, 24 December 2026 — Nataraja's cosmic dance is celebrated.`
+  },
+  {
+    n: 8,
+    title: "Temple Traditions",
+    tamil: "பகல் பத்து · ரா பத்து",
+    img: "images/08.jpg",
+    text: `At Srirangam, ten days of <em>Pagal Pathu</em> and ten nights of <em>Ra Pathu</em>
+    fill the temple with the Alvars' hymns. At Uthirakosamangai, the sandal paste covering
+    the emerald Nataraja is removed for Arudra Darshan — once a year, and only then.`
+  },
+  {
+    n: 9,
+    title: "What To Do At Home",
+    tamil: "வீட்டில்",
+    img: "images/09.jpg",
+    text: `Wake before dawn. Recite one pasuram, or sing one song. Draw the kolam, light the
+    lamp. Fast on Ekadasi, or on Thiruvathirai, if your health allows. Nothing in either
+    tradition asks for more than that.`
+  },
+  {
+    n: 10,
+    title: "Both End With the Same Words",
+    tamil: "ஏலோர் எம்பாவாய்",
+    img: "images/10.jpg",
+    text: `<em>El or empaavaai.</em> Every verse of the Thiruppavai and every verse of the
+    Thiruvempavai closes on it. Two poets, two centuries apart, two deities — and the same
+    last line, thirty mornings running.`
+  }
+];
+
+/* ---------------- 2. Cosmology ---------------- */
+const MAHAYUGA   = 4320000;
+const YUGA       = { satya: 1728000, treta: 1296000, dvapara: 864000, kali: 432000 };
+const SANDHI     = 1728000;
+const MANVANTARA = 71 * MAHAYUGA;          // 306,720,000
+const KALPA      = 1000 * MAHAYUGA;        // 4,320,000,000 — one day of Brahma
+const BRAHMA_YR  = 360 * 2 * KALPA;        // day + night, 360 of them
+const BRAHMA_LIFE= 100 * BRAHMA_YR;        // 311.04 trillion years
+const SIDEREAL   = 365.258756;             // Hindu sidereal year, in days
+const KALI_EPOCH_JD = 588465.5;            // 18 Feb 3102 BCE, midnight
+
+/* Years of the current kalpa already elapsed when Kali Yuga began */
+const ELAPSED_AT_KALI =
+  SANDHI                                   // opening sandhya
+  + 6 * (MANVANTARA + SANDHI)              // six completed manvantaras
+  + 27 * MAHAYUGA                          // 27 mahayugas of Vaivasvata manvantara
+  + YUGA.satya + YUGA.treta + YUGA.dvapara;// 1,972,944,000
+
+/* Markers, as years before today. Computed at runtime where dated. */
+const MARKERS = [
+  { key:"dino_start", label:"First dinosaurs",            ago: 230e6,  icon:"🦕" },
+  { key:"dino_end",   label:"Dinosaurs wiped out",        ago: 66e6,   icon:"☄️" },
+  { key:"primates",   label:"First primates",             ago: 55e6,   icon:"🐒" },
+  { key:"hominin",    label:"First hominins",             ago: 7e6,    icon:"🚶" },
+  { key:"homo",       label:"First Homo",                 ago: 2.8e6,  icon:"🪨" },
+  { key:"sapiens",    label:"Homo sapiens",               ago: 300e3,  icon:"👣" },
+  { key:"rama",       label:"Lord Rama — end of Treta",   ago: null,   icon:"🏹" },
+  { key:"iceage",     label:"End of the last Ice Age",    ago: 11700,  icon:"🧊" },
+  { key:"krishna",    label:"Lord Krishna — Kali begins", ago: null,   icon:"🪈" },
+  { key:"chinmaya",   label:"Swami Chinmayananda born",   ago: null,   icon:"🕉️", date:"1916-05-08" },
+  { key:"today",      label:"Today",                      ago: 0,      icon:"📿" }
+];
+
+/* ---------------- 3. Quiz ---------------- */
+const QUIZ_SECONDS = 20;
+
+const QUESTIONS = [
+  {
+    q: "The Thiruppavai is sung to Vishnu. Which Margazhi work is sung to Shiva?",
+    a: ["Thiruvempavai", "Thevaram", "Thirukkural", "Thiruvilaiyadal"],
+    correct: 0,
+    note: "Thiruvempavai — twenty songs by Manikkavacakar, part of the Thiruvasagam."
+  },
+  {
+    q: "How many verses are in the Thiruppavai?",
+    a: ["12", "20", "30", "108"],
+    correct: 2,
+    note: "Thirty, one for each morning of Margazhi. The Thiruvempavai has twenty, joined by the ten of Thiruppalliyezhuchi."
+  },
+  {
+    q: "Both the Thiruppavai and the Thiruvempavai end every verse with the same words. Which?",
+    a: ["Elor empaavaai", "Hari om tat sat", "Thiruchitrambalam", "Namo narayana"],
+    correct: 0,
+    note: "ஏலோர் எம்பாவாய் — el or empaavaai. Two poets, two deities, the same last line."
+  },
+  {
+    q: "What is offered to Krishna on Koodaravalli, the 27th day?",
+    a: ["Akkaravadisal", "Thiruvathirai Kali", "Sakkarai Pongal", "Ellu urundai"],
+    correct: 0,
+    note: "Akkaravadisal — rice, milk, jaggery and ghee. Thiruvathirai Kali, rice and jaggery, belongs to Arudra Darshan."
+  },
+  {
+    q: "Which town is Andal's birthplace, and the temple she sang from?",
+    a: ["Srirangam", "Srivilliputhur", "Uthirakosamangai", "Chidambaram"],
+    correct: 1,
+    note: "Srivilliputhur. Its gopuram is the emblem on the Tamil Nadu state seal."
+  }
+];
+
+/* First words of each pasuram, 1–30 */
+const PASURAMS = [
+  "Margazhi thingal","Vaiyathu vazhveergaal","Ongi ulagalandha","Azhi mazhai kanna",
+  "Mayanai mannu","Pullum silambina kaan","Keesu keesu","Keezh vanam vellendru",
+  "Thoomani maadathu","Notru swargam","Katru karavai","Kanaithilam katrerumai",
+  "Pullin vaai keendaanai","Ungal puzhakkadai","Elle ilam kiliye","Naayaganaai ninra",
+  "Ambarame thanneere","Undhu madha kalitran","Kuthu vilakkeriya","Muppathu moovar",
+  "Etra kalangal","Angan maa gnaalathu","Maari malai muzhanjil","Andru ivvulagam",
+  "Oruthi maganaai pirandhu","Maale manivanna","Koodaarai vellum","Karavaigal pin chendru",
+  "Siruthaal siru kaale","Vanga kadal kadaintha"
+];
