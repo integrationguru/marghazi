@@ -2,7 +2,7 @@
 
 A single page for Margazhi chanting, in three parts.
 
-**Ten Doors** — one Margazhi, two paths: ten portrait cards comparing the
+**Margazhi 10** — one Margazhi, two paths: ten portrait cards comparing the
 Thiruppavai sung to Vishnu with the Thiruvempavai sung to Shiva. Door 1 opens
 first; each one unlocks the next, and an opened door keeps its card as the tile.
 Progress is remembered in the browser.
@@ -15,10 +15,12 @@ years, one hour 360 million. The dinosaurs held it from 10:50 to 11:18. Rama is
 3 minutes ago, Krishna 51 milliseconds, Swami Chinmayananda 1.1. Today's Julian
 day number and Kali ahargana are on the same page.
 
-The dial carries the Earth's own story on an inner ring, running from 18:00
-right round to the hand: no Earth yet, then Earth with no life, single cells,
-animals, and the dinosaurs laid over them. The rim names the four quarters —
-sleeps at 18:00, midnight, wakes at 06:00, noon.
+Everything the dial knows is written on the dial. The Earth's own story runs
+on an inner ring from 18:00 right round to the hand — no Earth yet, then Earth
+with no life, single cells, animals, dinosaurs laid over them — and each band
+says its own name along its own arc. The rim names the four quarters with the
+hour each falls on; the middle holds the reading. A band shorter than its name
+borrows a little arc either side, centred, so nothing is cut off.
 
 The twelve dark hours run up to 06:00, so the dial reads them as the night this
 day was born from. That is where the Earth's own beginning falls: it forms at
@@ -33,8 +35,10 @@ back) both land on the ring. The Big Bang does not: at 38h 18m it is 1.6 turns
 back, older than the whole face, so it is parked outside the rim at 21:11 with
 `turns: 1` and captioned as such.
 
-A legend under the dial gives each row in our years. Edit `DIAL_BANDS`,
-`DIAL_PINS` and `DIAL_MOMENTS` in `data.js`.
+Edit `DIAL_BANDS`, `DIAL_PINS` and `DIAL_MOMENTS` in `data.js`. A band's `on`
+is what it calls itself on the face — keep it short, since a band only has as
+much room as its own arc. Leave `on` out and the band goes unwritten, which is
+what the dinosaurs do: their pin already names them.
 
 Each zoom strip keeps only the markers belonging to its own scale — anything
 the next strip down can hold is left to that one — so no event is listed twice

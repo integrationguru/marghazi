@@ -236,37 +236,73 @@ function arcPath(cx, cy, r, f0, f1) {
   const d = ((f1 - f0) % 1 + 1) % 1;              // sweep, even when it wraps
   return `M ${x0} ${y0} A ${r} ${r} 0 ${d > .5 ? 1 : 0} 1 ${x1} ${y1}`;
 }
+/* Text set along an arc. SVG runs glyphs along the path in the direction the
+   path is drawn, so an arc across the bottom of the face comes out upside
+   down; those are drawn backwards instead, which also flips which side of
+   the line the letters stand on, hence the nudge to `rv`. */
+let arcId = 0, halo = "none";
+function curvedText(defs, out, rv, f0, f1, txt, fill, size, spacing) {
+  const d = ((f1 - f0) % 1 + 1) % 1;
+  const mid = ((f0 + d / 2) % 1 + 1) % 1;
+  const flip = mid > .25 && mid < .75;          // the lower half of the face
+  const r = flip ? rv + size * .36 : rv - size * .36;
+  const [a, b] = flip ? [f1, f0] : [f0, f1];
+  const [x0, y0] = polar(C_, C_, r, a), [x1, y1] = polar(C_, C_, r, b);
+  const id = `ta${++arcId}`;
+  defs.push(`<path id="${id}" fill="none" d="M ${x0} ${y0} A ${r} ${r} 0 ${
+    d > .5 ? 1 : 0} ${flip ? 0 : 1} ${x1} ${y1}"/>`);
+  out.push(`<text font-size="${size}" fill="${fill}" font-family="sans-serif"
+     letter-spacing="${spacing}" font-weight="600" stroke="${halo}"
+     stroke-width="3.4" paint-order="stroke"><textPath href="#${id}"
+     startOffset="50%" text-anchor="middle">${txt}</textPath></text>`);
+}
+
+/* A label needs as much arc as its own letters; a short band gets a wider
+   span than its colour, centred on it, so nothing is cut off. */
+function labelSpan(txt, r, size, spacing, f0, f1) {
+  const d = ((f1 - f0) % 1 + 1) % 1;
+  const need = txt.length * (size * .62 + spacing) / (2 * Math.PI * r);
+  const span = Math.max(d, need), mid = ((f0 + d / 2) % 1 + 1) % 1;
+  return [mid - span / 2, mid + span / 2];
+}
+
+const C_ = 220;
 function drawClock() {
-  const C = 200, R = 150, p = [], P = palette();
+  const C = C_, R = 150, p = [], defs = [], P = palette();
+  halo = P.plate;
   /* noon at the top, midnight at the bottom, so his waking half is the lit half */
   const fh = h => (((h + 12) % 24) + 24) % 24 / 24;
-  const RING = R - 11, INNER = R - 34;
+  const RING = R - 12, INNER = R - 46, LABEL = R - 32, PIN = R - 64;
 
   /* a faint plate behind the dial, with no stroke to cut through the rim labels */
-  p.push(`<circle cx="${C}" cy="${C}" r="${R + 30}" fill="rgba(${P.sink},.07)"/>`);
+  p.push(`<circle cx="${C}" cy="${C}" r="${R + 36}" fill="rgba(${P.sink},.07)"/>`);
 
   /* the two halves, each painted solid so neither muddies the other */
   p.push(`<path d="${arcPath(C, C, RING, fh(SLEEP_H), fh(WAKE_H))}" fill="none"
-          stroke="${P.night}" stroke-width="17"/>`);
+          stroke="${P.night}" stroke-width="15"/>`);
   p.push(`<path d="${arcPath(C, C, RING, fh(WAKE_H), fh(SLEEP_H))}" fill="none"
-          stroke="${P.day}" stroke-width="17"/>`);
+          stroke="${P.day}" stroke-width="15"/>`);
   /* the part of his day already spent */
   p.push(`<path d="${arcPath(C, C, RING, fh(WAKE_H), fh(NOW_H))}" fill="none"
-          stroke="${P.spent}" stroke-width="17"/>`);
+          stroke="${P.spent}" stroke-width="15"/>`);
 
-  /* what the Earth was doing, on a ring of its own */
+  /* what the Earth was doing, on a ring of its own, each band saying its
+     own name in the clear space just outside it */
   DIAL_BANDS.forEach(b => {
     const h0 = NOW_H - hoursAgo(b.older === null ? PREV_DAY_END : b.older);
     const h1 = NOW_H - hoursAgo(b.younger);
     p.push(`<path d="${arcPath(C, C, INNER, fh(h0), fh(h1))}" fill="none"
-            stroke="${P[b.tone]}" stroke-width="9" stroke-linecap="butt"/>`);
+            stroke="${P[b.tone]}" stroke-width="10" stroke-linecap="butt"/>`);
+    if (b.on) curvedText(defs, p, LABEL,
+      ...labelSpan(b.on, LABEL, 10.5, 1.1, fh(h0), fh(h1)), b.on, P[b.tone], 10.5, 1.1);
   });
 
-  /* hand */
-  const [hx, hy] = polar(C, C, RING - 4, fh(NOW_H));
+  /* the hand, started clear of the readout and stopped under everything
+     that follows, so a pin it meets stays a clean circle */
+  const [hx, hy] = polar(C, C, RING - 5, fh(NOW_H));
   p.push(`<line x1="${C}" y1="${C}" x2="${hx}" y2="${hy}" stroke="${P.hi}"
           stroke-width="3" stroke-linecap="round"/>`);
-  p.push(`<circle cx="${C}" cy="${C}" r="6" fill="${P.gold}"/>`);
+  p.push(`<circle cx="${C}" cy="${C}" r="5.5" fill="${P.gold}"/>`);
 
   /* where each thing happened. Anything inside one turn is pinned to the
      ring itself; anything older is parked outside, with its own caption. */
@@ -275,17 +311,19 @@ function drawClock() {
     if (pin.turns === 0) {
       /* the disc sits inboard of the ring so it never hides the band it
          belongs to; a tick carries the exact moment across it */
-      const [tx, ty] = polar(C, C, INNER - 10, f), [ux, uy] = polar(C, C, INNER + 10, f);
+      const [tx, ty] = polar(C, C, PIN + 12, f), [ux, uy] = polar(C, C, INNER + 7, f);
       p.push(`<line x1="${tx}" y1="${ty}" x2="${ux}" y2="${uy}"
               stroke="${P.gold}" stroke-width="1.5"/>`);
-      const [px, py] = polar(C, C, INNER - 21, f);
-      p.push(`<circle cx="${px}" cy="${py}" r="11" fill="${P.plate}"
+      const [px, py] = polar(C, C, PIN, f);
+      p.push(`<circle cx="${px}" cy="${py}" r="12" fill="${P.plate}"
               stroke="${P.gold}" stroke-width="1"/>`);
-      p.push(`<text x="${px}" y="${py + 5}" font-size="13"
+      p.push(`<text x="${px}" y="${py + 5.5}" font-size="14"
               text-anchor="middle">${pin.glyph}</text>`);
+      curvedText(defs, p, PIN - 18,
+        ...labelSpan(pin.label, PIN - 18, 8.5, .8, f, f), pin.label, P.dim, 8.5, .8);
     } else {
-      const [px, py] = polar(C, C, R + 16, f);
-      p.push(`<text x="${px}" y="${py + 5}" font-size="16"
+      const [px, py] = polar(C, C, R + 18, f);
+      p.push(`<text x="${px}" y="${py + 5}" font-size="17"
               text-anchor="middle">${pin.glyph}</text>`);
       p.push(`<text x="${px}" y="${py + 20}" font-size="9" text-anchor="middle"
               fill="${P.dim}" font-family="sans-serif" letter-spacing="1.2">${pin.label}</text>`);
@@ -298,112 +336,56 @@ function drawClock() {
   /* hour marks */
   for (let h = 0; h < 24; h++) {
     const f = fh(h), big = h % 6 === 0;
-    const [ax, ay] = polar(C, C, R + 3, f), [bx, by] = polar(C, C, R - 3, f);
+    const [ax, ay] = polar(C, C, R + 4, f), [bx, by] = polar(C, C, R - 4, f);
     p.push(`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"
             stroke="${big ? P.gold : `rgba(${P.goldRgb},.45)`}" stroke-width="${big ? 2.5 : 1}"/>`);
   }
 
-  /* the four quarters of his day, named on the rim */
+  /* the four quarters of his day, named on the rim with the hour they fall on */
   DIAL_MOMENTS.forEach(m => {
     const f = fh(m.h);
-    const [gx, gy] = polar(C, C, R + 15, f);
-    const [lx, ly] = polar(C, C, R + 15, f);
-    p.push(`<text x="${gx}" y="${gy + 6}" font-size="17" text-anchor="middle">${m.glyph}</text>`);
-    p.push(`<text x="${lx}" y="${ly + 24}" font-size="9.5" text-anchor="middle"
-            fill="${P.dim}" font-family="sans-serif" letter-spacing="1.3">${m.label}</text>`);
-    const [nx, ny] = polar(C, C, R - 50, f);
-    p.push(`<text x="${nx}" y="${ny + 5}" font-size="14" text-anchor="middle"
-            fill="${P.gold}" font-family="Georgia,serif">${m.h}</text>`);
+    const [gx, gy] = polar(C, C, R + 18, f);
+    p.push(`<text x="${gx}" y="${gy + 6}" font-size="18" text-anchor="middle">${m.glyph}</text>`);
+    p.push(`<text x="${gx}" y="${gy + 24}" font-size="11" text-anchor="middle"
+            fill="${P.gold}" font-family="sans-serif" letter-spacing="1.5">${m.label}</text>`);
+    p.push(`<text x="${gx}" y="${gy + 37}" font-size="10" text-anchor="middle"
+            fill="${P.dim}" font-family="Georgia,serif">${
+              String(m.h).padStart(2, "0")}:00</text>`);
   });
 
-  /* whose clock this is */
-  p.push(`<text x="${C}" y="${C - 26}" font-size="15" text-anchor="middle"
-          fill="${P.gold}" font-family="Georgia,serif" letter-spacing="4">BRAHMA</text>`);
-  p.push(`<text x="${C}" y="${C + 34}" font-size="10" text-anchor="middle"
-          fill="${P.dim}" font-family="sans-serif" letter-spacing="1.2">YEAR 51 \u00b7 DAY 1 OF 360</text>`);
+  /* the reading, in the middle where a clock keeps its maker's name */
+  p.push(`<text x="${C}" y="${C - 38}" font-size="12" text-anchor="middle"
+          stroke="${P.plate}" stroke-width="3" paint-order="stroke"
+          fill="${P.gold}" font-family="Georgia,serif" letter-spacing="5">BRAHMA</text>`);
+  p.push(`<text x="${C}" y="${C + 2}" font-size="27" text-anchor="middle"
+          stroke="${P.plate}" stroke-width="3" paint-order="stroke"
+          fill="${P.gold}" font-family="Georgia,serif">${
+            String(Math.floor(NOW_H)).padStart(2, "0")}:${
+            String(Math.floor(NOW_H % 1 * 60)).padStart(2, "0")}:${
+            String(Math.floor(NOW_H % 1 * 3600 % 60)).padStart(2, "0")}</text>`);
+  p.push(`<text x="${C}" y="${C + 21}" font-size="8.5" text-anchor="middle"
+          stroke="${P.plate}" stroke-width="3" paint-order="stroke"
+          fill="${P.dim}" font-family="sans-serif" letter-spacing="1.3">YEAR 51 \u00b7 DAY 1 OF 360</text>`);
+  p.push(`<text x="${C}" y="${C + 35}" font-size="8" text-anchor="middle"
+          stroke="${P.plate}" stroke-width="3" paint-order="stroke"
+          fill="rgba(${P.goldRgb},.8)" font-family="sans-serif" letter-spacing="1">ONE SECOND = 100,000 YEARS</text>`);
 
-  $("#clock").innerHTML = p.join("");
-}
-
-/* ── what the dial shows, written out ── */
-function drawDialLegend() {
-  const hm = h => { const x = ((h % 24) + 24) % 24;
-    return `${String(Math.floor(x)).padStart(2,"0")}:${String(Math.round(x % 1 * 60)).padStart(2,"0")}`; };
-  const ahead = h => fmtBig(Math.round((h - NOW_H) / 12 * KALPA));
-
-  const bands = DIAL_BANDS.map(b => {
-    const h0 = NOW_H - hoursAgo(b.older === null ? PREV_DAY_END : b.older);
-    const h1 = NOW_H - hoursAgo(b.younger);
-    const span = b.older === null
-      ? `${fmtBig(PREV_DAY_END)} to ${fmtBig(b.younger)} years ago`
-      : b.younger === 0
-        ? `${fmtBig(b.older)} years ago, up to now`
-        : `${fmtBig(b.older)} to ${fmtBig(b.younger)} years ago`;
-    return `<div class="dlrow">
-        <span class="sw" style="background:var(--${b.tone})"></span>
-        <span class="nm">${b.label}</span>
-        <span class="tx">${span}</span>
-        <span class="tm">${hm(h0)}\u2013${hm(h1)}</span>
-      </div>`;
-  }).join("");
-
-  const moments = DIAL_MOMENTS.map(m => {
-    /* 18:00 \u2192 00:00 \u2192 06:00 is read as the night before this dawn,
-       so those hours count backwards from it. Noon alone still lies ahead. */
-    const back = m.h <= WAKE_H ? WAKE_H - m.h : WAKE_H + 24 - m.h;
-    const when = m.h === NOON_H
-      ? `in ${ahead(m.h)} years`
-      : `${fmtBig(Math.round(ELAPSED + back / 12 * KALPA))} years ago`;
-    return `<div class="dlrow">
-        <span class="gl">${m.glyph}</span>
-        <span class="nm">${m.label}</span>
-        <span class="tx">${m.note}</span>
-        <span class="tm">${hm(m.h)} \u00b7 ${when}</span>
-      </div>`;
-  }).join("");
-
-  const pins = DIAL_PINS.map(pin => {
-    const h = NOW_H - hoursAgo(pin.ago), back = hoursAgo(pin.ago);
-    const hb = `${Math.floor(back) ? Math.floor(back) + "h " : ""}${
-                 Math.round(back % 1 * 60)}m`;
-    const when = pin.turns === 0
-      ? `${hm(h)} \u00b7 ${fmtBig(pin.ago)} years ago`
-      : `${hm(h)}, ${hb} back`;
-    const note = pin.turns === 0
-      ? `${hb} back round the face from the hand.`
-      : `older than the whole face. One turn is ${fmtBig(CYCLE)} years, and the
-         universe has run ${(pin.ago / CYCLE).toFixed(2)} of them.`;
-    const name = pin.label.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
-    return `<div class="dlrow">
-        <span class="gl">${pin.glyph}</span>
-        <span class="nm">${name}</span>
-        <span class="tx">${note}</span>
-        <span class="tm">${when}</span>
-      </div>`;
-  }).join("");
-
-  $("#diallegend").innerHTML = bands + pins + moments;
+  $("#clock").innerHTML = `<defs>${defs.join("")}</defs>` + p.join("");
 }
 
 drawClock();
-drawDialLegend();
 clockReady = true;
 
-const hh = Math.floor(NOW_H),
-      mi = Math.floor(NOW_H % 1 * 60),
-      ss = NOW_H % 1 * 3600 % 60;
-$("#brahmaTime").textContent =
-  `${String(hh).padStart(2,"0")}:${String(mi).padStart(2,"0")}:${ss.toFixed(2).padStart(5,"0")}`;
 
 const hm = h => `${Math.floor(h)}:${String(Math.round(h % 1 * 60)).padStart(2, "0")}`;
 const dinoFrom = NOW_H - hoursAgo(230e6), dinoTo = NOW_H - hoursAgo(66e6);
 $("#brahmaPct").innerHTML =
-  `He woke at <b>06:00</b> and sleeps at <b>18:00</b>. ${fmtBig(Math.floor(ELAPSED))} years
-   gone, ${fmtBig(Math.ceil(KALPA - ELAPSED))} still to come.
-   <br>The dark hours run up to six, so they hold the night this day was born from.
-   <span style="color:var(--band3)">\u{1F30D} The Earth</span> forms at <b>22:52</b>, during it.
-   <br><span style="color:var(--ok)">\u{1F995} The dinosaurs</span> held the dial from
-   <b>${hm(dinoFrom)}</b> to <b>${hm(dinoTo)}</b>, ${Math.round(hoursAgo(230e6 - 66e6) * 60)} minutes of his morning.`;
+  `Read every hour on the face as the past. The dark half runs up to six, so it holds
+   the night this day was born from \u2014 which is where
+   <span style="color:var(--band3)">\u{1F30D} the Earth</span> forms, at <b>22:52</b>.
+   The <span style="color:var(--ok)">\u{1F995} dinosaurs</span> had
+   <b>${hm(dinoFrom)}</b> to <b>${hm(dinoTo)}</b>, ${Math.round(hoursAgo(230e6 - 66e6) * 60)} minutes of his morning.
+   Everything we have a name for happens inside the last tick, so the dial zooms three more times.`;
 
 /* ── zoom strips ── */
 /* Each strip keeps the markers that belong to its own scale: anything the

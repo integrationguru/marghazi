@@ -148,13 +148,15 @@ const DEEP = [
 /* Bands painted on the inner ring of the dial. Years before today;
    `older: null` means "from 18:00, where his previous day ended".
    The run is continuous, so the dark hours before dawn carry the Earth's
-   own beginning \u2014 all of it older than this day of Brahma. */
+   own beginning \u2014 all of it older than this day of Brahma.
+   `on` is what the band calls itself on the dial \u2014 short, because a band
+   only has as much room as its own arc. Leave it out and nothing is written. */
 const DIAL_BANDS = [
-  { label: "No Earth yet",      older: null,   younger: 4.54e9, tone: "band0" },
-  { label: "Earth, no life",    older: 4.54e9, younger: 3.7e9,  tone: "band3" },
-  { label: "Single cells only", older: 3.7e9,  younger: 539e6,  tone: "band1" },
-  { label: "Animals",           older: 539e6,  younger: 0,      tone: "band2" },
-  { label: "Dinosaurs",         older: 230e6,  younger: 66e6,   tone: "ok"    }
+  { label: "No Earth yet",      older: null,   younger: 4.54e9, tone: "band0", on: "NO EARTH YET" },
+  { label: "Earth, no life",    older: 4.54e9, younger: 3.7e9,  tone: "band3", on: "NO LIFE" },
+  { label: "Single cells only", older: 3.7e9,  younger: 539e6,  tone: "band1", on: "SINGLE CELLS" },
+  { label: "Animals",           older: 539e6,  younger: 0,      tone: "band2", on: "ANIMALS" },
+  { label: "Dinosaurs",         older: 230e6,  younger: 66e6,   tone: "ok"     }
 ];
 
 /* Pins dropped on the dial at the moment each thing happened. Read every
