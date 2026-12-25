@@ -15,6 +15,10 @@ years, one hour 360 million. The dinosaurs held it from 10:50 to 11:18. Rama is
 3 minutes ago, Krishna 51 milliseconds, Swami Chinmayananda 1.1. Today's Julian
 day number and Kali ahargana are on the same page.
 
+Each zoom strip keeps only the markers belonging to its own scale — anything
+the next strip down can hold is left to that one — so no event is listed twice
+and each strip shows what that magnification is for.
+
 Then it zooms back out. The Big Bang and the formation of the Earth both
 predate this kalpa, so a second band shows the day and the two nights before
 this morning and marks where each one falls.

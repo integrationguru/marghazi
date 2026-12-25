@@ -278,27 +278,33 @@ $("#brahmaPct").innerHTML =
    <b>${hm(dinoFrom)}</b> to <b>${hm(dinoTo)}</b>, ${Math.round(hoursAgo(230e6 - 66e6) * 60)} minutes of his morning.`;
 
 /* ── zoom strips ── */
+/* Each strip keeps the markers that belong to its own scale: anything the
+   next strip down can hold is left to that one, so nothing is listed twice. */
 const ZOOMS = [
-  { name: "The last hour",   span: CYCLE / 24,    label: "360 million years" },
-  { name: "The last minute", span: CYCLE / 1440,  label: "6 million years" },
-  { name: "The last second", span: CYCLE / 86400, label: "100,000 years" }
+  { name: "The last hour",   span: CYCLE / 24,    label: "360 million years", floor: CYCLE / 1440  },
+  { name: "The last minute", span: CYCLE / 1440,  label: "6 million years",   floor: CYCLE / 86400 },
+  { name: "The last second", span: CYCLE / 86400, label: "100,000 years",     floor: 0 }
 ];
 $("#zooms").innerHTML = ZOOMS.map(z => {
-  const inside = MARKERS.filter(m => m.ago <= z.span).sort((a, b) => b.ago - a.ago);
+  const inside = MARKERS
+    .filter(m => m.ago <= z.span && (z.floor === 0 || m.ago > z.floor))
+    .sort((a, b) => b.ago - a.ago);
   let era = "";
   if (66e6 <= z.span) {                       // dinosaur era, clipped to this window
     const l = Math.max(0, (1 - 230e6 / z.span) * 100);
     era = `<i class="era" style="left:${l.toFixed(3)}%;right:${(66e6 / z.span * 100).toFixed(3)}%"></i>`;
   }
-  const ticks = inside.map(m => {
+  let ticks = inside.map(m => {
     const pos = (1 - m.ago / z.span) * 100;
     return `<i class="tick${m.ago === 0 ? " now" : ""}" style="left:${pos.toFixed(4)}%"></i>`;
   }).join("");
+  if (!inside.some(m => m.ago === 0)) ticks += `<i class="tick now" style="left:100%"></i>`;
   const rows = inside.map(m => `
     <div class="zit${m.ago === 0 ? " istoday" : ""}">
       <span class="ic">${m.icon}</span>
       <span class="lb">${m.label}</span>
-      <span class="vl">${m.ago === 0 ? "now" : fmtAgo(m.ago) + " · " + fmtBrahmaAgo(m.ago)}</span>
+      <span class="vl">${m.ago === 0 ? "now"
+        : `<em>${fmtAgo(m.ago)}</em> <b>${fmtBrahmaAgo(m.ago)}</b>`}</span>
     </div>`).join("");
   return `<div class="zoom">
       <div class="zoomhead"><span>${z.name}</span><span>${z.label}</span></div>
@@ -384,12 +390,13 @@ function fmtAgo(y) {
   if (y >= 1e4) return Math.round(y).toLocaleString() + " yrs ago";
   return Math.round(y).toLocaleString() + " yrs ago";
 }
+/* the same gap, counted in Brahma's seconds back from now */
 function fmtBrahmaAgo(y) {
   const s = y / BRAHMA_SEC;
-  if (s >= 3600) return `${Math.floor(s / 3600)}h ${Math.round(s % 3600 / 60)}m of his day`;
-  if (s >= 60)   return `${Math.floor(s / 60)}m ${Math.round(s % 60)}s of his day`;
-  if (s >= 1)    return `${s.toFixed(1)}s of his day`;
-  return `${(s * 1000).toFixed(s * 1000 < 10 ? 1 : 0)}ms of his day`;
+  if (s >= 3600) return `${Math.floor(s / 3600)}h ${Math.round(s % 3600 / 60)}m ago`;
+  if (s >= 60)   return `${Math.floor(s / 60)}m ${Math.round(s % 60)}s ago`;
+  if (s >= 1)    return `${s.toFixed(1)}s ago`;
+  return `${(s * 1000).toFixed(s * 1000 < 10 ? 1 : 0)}ms ago`;
 }
 
 /* ═══════════════ 3. QUIZ ═══════════════ */

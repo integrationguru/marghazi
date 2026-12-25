@@ -294,6 +294,8 @@ code{font-size:.85em;background:rgba(255,255,255,.07);padding:.1em .4em;border-r
 .zit .ic{width:1.5rem;flex:none;font-size:1rem}
 .zit .lb{flex:1;color:var(--ink)}
 .zit .vl{color:var(--gold-soft);font-variant-numeric:tabular-nums;text-align:right;font-size:.82rem}
+.zit .vl em{color:var(--ink-dim);font-style:normal}
+.zit .vl b{color:var(--gold);font-weight:600;margin-left:.35rem}
 .zit.istoday .lb{color:var(--gold);font-weight:600}
 
 /* ── day/night band ── */
