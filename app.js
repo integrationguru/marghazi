@@ -5,6 +5,29 @@
 const $  = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 
+/* ───────────────── daylight / night ───────────────── */
+const THEME_KEY = "marghazi.theme";
+var clockReady = false;            // the dial cannot repaint until its constants exist
+function setTheme(t) {
+  document.body.dataset.theme = t;
+  localStorage.setItem(THEME_KEY, t);
+  $("#themeBtn").textContent = t === "day" ? "\u{1F319}" : "\u2600\uFE0F";
+  if (clockReady) drawClock();     // the dial paints from these colours
+}
+setTheme(localStorage.getItem(THEME_KEY) || "day");
+$("#themeBtn").onclick = () =>
+  setTheme(document.body.dataset.theme === "day" ? "night" : "day");
+
+/* the dial is SVG, so it has to be handed the current palette */
+function palette() {
+  const cs = getComputedStyle(document.body), v = n => cs.getPropertyValue(n).trim();
+  return {
+    gold: v("--gold"), goldRgb: v("--gold-rgb"), soft: v("--gold-soft"),
+    hi: v("--hi"), night: v("--night-2"), dim: v("--ink-dim"),
+    ok: v("--ok"), sink: v("--sink-rgb")
+  };
+}
+
 /* ───────────────── tabs ───────────────── */
 function showPanel(name, scroll = true) {
   const tab = $$(".tab").find(t => t.dataset.panel === name);
@@ -213,33 +236,33 @@ function arcPath(cx, cy, r, f0, f1) {
   return `M ${x0} ${y0} A ${r} ${r} 0 ${d > .5 ? 1 : 0} 1 ${x1} ${y1}`;
 }
 function drawClock() {
-  const C = 200, R = 150, p = [];
+  const C = 200, R = 150, p = [], P = palette();
   /* noon at the top, midnight at the bottom, so his waking half is the lit half */
   const fh = h => (((h + 12) % 24) + 24) % 24 / 24;
 
-  p.push(`<circle cx="${C}" cy="${C}" r="${R + 24}" fill="rgba(0,0,0,.28)" stroke="rgba(232,182,71,.18)"/>`);
+  p.push(`<circle cx="${C}" cy="${C}" r="${R + 24}" fill="rgba(${P.sink},.10)" stroke="rgba(${P.goldRgb},.3)"/>`);
 
   /* the whole turn is night; the daylight half is laid over it */
-  p.push(`<circle cx="${C}" cy="${C}" r="${R - 9}" fill="none" stroke="#110919" stroke-width="16"/>`);
+  p.push(`<circle cx="${C}" cy="${C}" r="${R - 9}" fill="none" stroke="${P.night}" stroke-width="16"/>`);
   p.push(`<path d="${arcPath(C, C, R - 9, fh(WAKE_H), fh(SLEEP_H))}" fill="none"
-          stroke="rgba(232,182,71,.26)" stroke-width="16"/>`);
+          stroke="rgba(${P.goldRgb},.3)" stroke-width="16"/>`);
   p.push(`<path d="${arcPath(C, C, R - 9, fh(WAKE_H), fh(NOW_H))}" fill="none"
-          stroke="rgba(232,182,71,.72)" stroke-width="16"/>`);
+          stroke="rgba(${P.goldRgb},.8)" stroke-width="16"/>`);
 
   /* dinosaur era */
   p.push(`<path d="${arcPath(C, C, R - 9, fh(NOW_H - hoursAgo(230e6)), fh(NOW_H - hoursAgo(66e6)))}"
-          fill="none" stroke="#5fd6a0" stroke-opacity=".9" stroke-width="16"/>`);
+          fill="none" stroke="${P.ok}" stroke-opacity=".95" stroke-width="16"/>`);
 
   /* hour marks */
   for (let h = 0; h < 24; h++) {
     const f = fh(h), big = h % 6 === 0;
     const [ax, ay] = polar(C, C, R, f), [bx, by] = polar(C, C, R - (big ? 15 : 8), f);
     p.push(`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"
-            stroke="${big ? "#e8b647" : "rgba(232,182,71,.4)"}" stroke-width="${big ? 2 : 1}"/>`);
+            stroke="${big ? P.gold : `rgba(${P.goldRgb},.45)`}" stroke-width="${big ? 2 : 1}"/>`);
     if (big) {
       const [tx, ty] = polar(C, C, R - 34, f);
       p.push(`<text x="${tx}" y="${ty + 6}" font-size="15" text-anchor="middle"
-              fill="#f0d089" font-family="Georgia,serif">${h}</text>`);
+              fill="${P.gold}" font-family="Georgia,serif">${h}</text>`);
     }
   }
 
@@ -248,19 +271,20 @@ function drawClock() {
     const [gx, gy] = polar(C, C, R + 16, fh(h));
     p.push(`<text x="${gx}" y="${gy + 6}" font-size="17" text-anchor="middle">${glyph}</text>`);
     p.push(`<text x="${gx}" y="${gy + 26}" font-size="9.5" text-anchor="middle"
-            fill="#b8a991" font-family="sans-serif" letter-spacing="1.4">${label}</text>`);
+            fill="${P.dim}" font-family="sans-serif" letter-spacing="1.4">${label}</text>`);
   };
   call(WAKE_H,  "\u2600\uFE0F", "WAKES");
   call(SLEEP_H, "\u{1F319}",     "SLEEPS");
 
   /* hand */
   const [hx, hy] = polar(C, C, R - 26, fh(NOW_H));
-  p.push(`<line x1="${C}" y1="${C}" x2="${hx}" y2="${hy}" stroke="#fff6e0"
+  p.push(`<line x1="${C}" y1="${C}" x2="${hx}" y2="${hy}" stroke="${P.hi}"
           stroke-width="3" stroke-linecap="round"/>`);
-  p.push(`<circle cx="${C}" cy="${C}" r="6" fill="#e8b647"/>`);
+  p.push(`<circle cx="${C}" cy="${C}" r="6" fill="${P.gold}"/>`);
   $("#clock").innerHTML = p.join("");
 }
 drawClock();
+clockReady = true;
 
 const hh = Math.floor(NOW_H),
       mi = Math.floor(NOW_H % 1 * 60),
@@ -274,7 +298,7 @@ $("#brahmaPct").innerHTML =
   `He woke at <b>06:00</b> and sleeps at <b>18:00</b>. The twelve daylight hours are this
    kalpa; the twelve dark ones are the dissolution that follows.
    <br>${fmtBig(Math.floor(ELAPSED))} years gone, ${fmtBig(Math.ceil(KALPA - ELAPSED))} still to come.
-   <br><span style="color:#5fd6a0">\u{1F995} The dinosaurs</span> held the dial from
+   <br><span style="color:var(--ok)">\u{1F995} The dinosaurs</span> held the dial from
    <b>${hm(dinoFrom)}</b> to <b>${hm(dinoTo)}</b>, ${Math.round(hoursAgo(230e6 - 66e6) * 60)} minutes of his morning.`;
 
 /* ── zoom strips ── */
@@ -330,6 +354,7 @@ $("#zooms").innerHTML = ZOOMS.map(z => {
 
   const rows = DEEP.map(m => {
     const where = m.ago === 0 ? "now"
+                : m.key === "dawn" ? "where today starts"
                 : m.ago < b0  ? "inside today"
                 : m.ago < b1  ? "the night before this day"
                 : m.ago < b2  ? "the previous day of Brahma"

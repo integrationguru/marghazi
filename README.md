@@ -27,6 +27,11 @@ this morning and marks where each one falls.
 answer comes with the reason behind it. Everything a player needs is behind the
 doors.
 
+Two themes, **daylight** and **night**, on the sun/moon button top right.
+Daylight is the default — the parchment matches the cards — and the choice is
+remembered per browser. Running text is set in Inter; the display serif is kept
+for headings, where it has the size to carry.
+
 No build step, no dependencies. Open `index.html` or serve the folder.
 
 ## Changing things
