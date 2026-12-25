@@ -24,8 +24,17 @@ The twelve dark hours run up to 06:00, so the dial reads them as the night this
 day was born from. That is where the Earth's own beginning falls: it forms at
 22:52, 4.54 billion years ago, which makes it older than the day of Brahma it
 is living through. A band with `older: null` starts at 18:00, where his
-previous day closed, 6.29 billion years ago. A legend under the dial gives each
-row in our years. Edit `DIAL_BANDS` and `DIAL_MOMENTS` in `data.js`.
+previous day closed, 6.29 billion years ago.
+
+`DIAL_PINS` drops a marker on the moment a thing happened. Read every hour on
+the face as the past and one whole turn covers 8.64 billion years — his day
+and his night together — so the Earth (12h 37m back) and the dinosaurs (25m
+back) both land on the ring. The Big Bang does not: at 38h 18m it is 1.6 turns
+back, older than the whole face, so it is parked outside the rim at 21:11 with
+`turns: 1` and captioned as such.
+
+A legend under the dial gives each row in our years. Edit `DIAL_BANDS`,
+`DIAL_PINS` and `DIAL_MOMENTS` in `data.js`.
 
 Each zoom strip keeps only the markers belonging to its own scale — anything
 the next strip down can hold is left to that one — so no event is listed twice

@@ -157,6 +157,16 @@ const DIAL_BANDS = [
   { label: "Dinosaurs",         older: 230e6,  younger: 66e6,   tone: "ok"    }
 ];
 
+/* Pins dropped on the dial at the moment each thing happened. Read every
+   hour on the face as the past: going backwards from the hand, one whole
+   turn covers 8.64 billion years \u2014 his day and his night together.
+   `turns` counts the extra revolutions for anything older than that. */
+const DIAL_PINS = [
+  { glyph: "\u{1F30D}", label: "EARTH",     ago: 4.54e9,   turns: 0 },
+  { glyph: "\u{1F995}", label: "DINOSAURS", ago: 148e6,    turns: 0 },
+  { glyph: "\u{1F4A5}", label: "BIG BANG",  ago: 13.787e9, turns: 1 }
+];
+
 /* The four quarters, named on the rim. The dark half is a night of Brahma;
    read backwards from 06:00 it is the night this day was born from. */
 const DIAL_MOMENTS = [

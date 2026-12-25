@@ -26,7 +26,7 @@ function palette() {
     hi: v("--hi"), dim: v("--ink-dim"), ink: v("--ink"), sink: v("--sink-rgb"),
     day: v("--dial-day"), spent: v("--dial-spent"), night: v("--dial-night"),
     band0: v("--band0"), band1: v("--band1"), band2: v("--band2"),
-    band3: v("--band3"), ok: v("--ok")
+    band3: v("--band3"), ok: v("--ok"), plate: v("--plate")
   };
 }
 
@@ -262,6 +262,39 @@ function drawClock() {
             stroke="${P[b.tone]}" stroke-width="9" stroke-linecap="butt"/>`);
   });
 
+  /* hand */
+  const [hx, hy] = polar(C, C, RING - 4, fh(NOW_H));
+  p.push(`<line x1="${C}" y1="${C}" x2="${hx}" y2="${hy}" stroke="${P.hi}"
+          stroke-width="3" stroke-linecap="round"/>`);
+  p.push(`<circle cx="${C}" cy="${C}" r="6" fill="${P.gold}"/>`);
+
+  /* where each thing happened. Anything inside one turn is pinned to the
+     ring itself; anything older is parked outside, with its own caption. */
+  DIAL_PINS.forEach(pin => {
+    const f = fh(NOW_H - hoursAgo(pin.ago));
+    if (pin.turns === 0) {
+      /* the disc sits inboard of the ring so it never hides the band it
+         belongs to; a tick carries the exact moment across it */
+      const [tx, ty] = polar(C, C, INNER - 10, f), [ux, uy] = polar(C, C, INNER + 10, f);
+      p.push(`<line x1="${tx}" y1="${ty}" x2="${ux}" y2="${uy}"
+              stroke="${P.gold}" stroke-width="1.5"/>`);
+      const [px, py] = polar(C, C, INNER - 21, f);
+      p.push(`<circle cx="${px}" cy="${py}" r="11" fill="${P.plate}"
+              stroke="${P.gold}" stroke-width="1"/>`);
+      p.push(`<text x="${px}" y="${py + 5}" font-size="13"
+              text-anchor="middle">${pin.glyph}</text>`);
+    } else {
+      const [px, py] = polar(C, C, R + 16, f);
+      p.push(`<text x="${px}" y="${py + 5}" font-size="16"
+              text-anchor="middle">${pin.glyph}</text>`);
+      p.push(`<text x="${px}" y="${py + 20}" font-size="9" text-anchor="middle"
+              fill="${P.dim}" font-family="sans-serif" letter-spacing="1.2">${pin.label}</text>`);
+      p.push(`<text x="${px}" y="${py + 31}" font-size="8" text-anchor="middle"
+              fill="rgba(${P.goldRgb},.7)" font-family="sans-serif" letter-spacing="1">${
+                pin.turns} TURN${pin.turns > 1 ? "S" : ""} BACK</text>`);
+    }
+  });
+
   /* hour marks */
   for (let h = 0; h < 24; h++) {
     const f = fh(h), big = h % 6 === 0;
@@ -289,11 +322,6 @@ function drawClock() {
   p.push(`<text x="${C}" y="${C + 34}" font-size="10" text-anchor="middle"
           fill="${P.dim}" font-family="sans-serif" letter-spacing="1.2">YEAR 51 \u00b7 DAY 1 OF 360</text>`);
 
-  /* hand */
-  const [hx, hy] = polar(C, C, RING - 4, fh(NOW_H));
-  p.push(`<line x1="${C}" y1="${C}" x2="${hx}" y2="${hy}" stroke="${P.hi}"
-          stroke-width="3" stroke-linecap="round"/>`);
-  p.push(`<circle cx="${C}" cy="${C}" r="6" fill="${P.gold}"/>`);
   $("#clock").innerHTML = p.join("");
 }
 
@@ -334,7 +362,27 @@ function drawDialLegend() {
       </div>`;
   }).join("");
 
-  $("#diallegend").innerHTML = bands + moments;
+  const pins = DIAL_PINS.map(pin => {
+    const h = NOW_H - hoursAgo(pin.ago), back = hoursAgo(pin.ago);
+    const hb = `${Math.floor(back) ? Math.floor(back) + "h " : ""}${
+                 Math.round(back % 1 * 60)}m`;
+    const when = pin.turns === 0
+      ? `${hm(h)} \u00b7 ${fmtBig(pin.ago)} years ago`
+      : `${hm(h)}, ${hb} back`;
+    const note = pin.turns === 0
+      ? `${hb} back round the face from the hand.`
+      : `older than the whole face. One turn is ${fmtBig(CYCLE)} years, and the
+         universe has run ${(pin.ago / CYCLE).toFixed(2)} of them.`;
+    const name = pin.label.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+    return `<div class="dlrow">
+        <span class="gl">${pin.glyph}</span>
+        <span class="nm">${name}</span>
+        <span class="tx">${note}</span>
+        <span class="tm">${when}</span>
+      </div>`;
+  }).join("");
+
+  $("#diallegend").innerHTML = bands + pins + moments;
 }
 
 drawClock();

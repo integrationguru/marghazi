@@ -30,6 +30,7 @@
   --h1a:#fff4dc;     --h1b:#b9792a;
   --glowA:#4a1538;   --glowB:#1d2a4a;
   --band0:#7b7490;   --band3:#c07a45;
+  --plate:#1b1330;
   --band1:#6f7fb8;   --band2:#c88bd0;
   --dial-day:#7d6428; --dial-spent:#e8b647; --dial-night:#191334;
 }
@@ -61,6 +62,7 @@ body[data-theme="day"]{
   --maroon:#7a2a44;
   --ok:#227a52;      --bad:#b03c2a;
   --band0:#9a94a6;   --band3:#9c5526;
+  --plate:#efe4cc;
   --band1:#4a5c96;   --band2:#9b4fa8;
   --dial-day:#e6cb8c; --dial-spent:#a9771b; --dial-night:#2f2747;
 }
