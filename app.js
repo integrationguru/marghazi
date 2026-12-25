@@ -243,6 +243,51 @@ $("#zooms").innerHTML = ZOOMS.map(z => {
     </div>`;
 }).join("");
 
+/* ── stepping back: this day, and the day and nights before it ── */
+(function deepTime() {
+  const b0 = ELAPSED, b1 = ELAPSED + KALPA, b2 = ELAPSED + 2 * KALPA, b3 = ELAPSED + 3 * KALPA;
+  const pos = ago => (1 - ago / b3) * 100;          // 0% = oldest edge, 100% = now
+  DEEP.forEach(m => { if (m.key === "dawn") m.ago = b0; });
+
+  const segs = [
+    { cls: "night", label: "night of Brahma", from: b3, to: b2 },
+    { cls: "day",   label: "a day of Brahma", from: b2, to: b1 },
+    { cls: "night", label: "night of Brahma", from: b1, to: b0 },
+    { cls: "now",   label: "today, so far",   from: b0, to: 0  }
+  ].map(sg => `<div class="dn ${sg.cls}" style="flex:0 0 ${(pos(sg.to) - pos(sg.from)).toFixed(3)}%">${sg.label}</div>`).join("");
+
+  const ticks = DEEP.map(m => `<i style="left:${pos(m.ago).toFixed(3)}%"></i>`).join("");
+
+  const rows = DEEP.map(m => {
+    const where = m.ago === 0 ? "now"
+                : m.ago < b0  ? "inside today"
+                : m.ago < b1  ? "the night before this day"
+                : m.ago < b2  ? "the previous day of Brahma"
+                :               "the night before that";
+    return `<div class="zit${m.ago === 0 ? " istoday" : ""}">
+        <span class="ic">${m.icon}</span>
+        <span class="lb">${m.label}</span>
+        <span class="vl">${m.ago === 0 ? "now" : fmtBig(m.ago) + " yrs ago \u00b7 " + where}</span>
+      </div>`;
+  }).join("");
+
+  $("#deep").innerHTML = `
+    <h3 class="deephead">Older than this morning</h3>
+    <p class="deeplede">The Big Bang was <strong>13.8 billion</strong> years ago. That falls in
+      the night before the previous day of Brahma. The Earth formed <strong>4.54 billion</strong>
+      years ago, during the night that ended when this day began. Neither is on the dial above.</p>
+    <p class="deeplede">A day of Brahma runs <strong>4.32 billion</strong> years. Earth is 220
+      million years older than that, so its history does not fit inside one.</p>
+    <div class="daynight">${segs}</div>
+    <div class="dnticks">${ticks}</div>
+    <div class="dnlegend">
+      <span><i class="d"></i>day — creation</span>
+      <span><i class="n"></i>night — dissolution</span>
+      <span>each one ${fmtBig(KALPA)} years</span>
+    </div>
+    <div class="ziterms">${rows}</div>`;
+})();
+
 /* ── readouts ── */
 const margazhiDay = (() => {
   const [y, m, d] = MARGAZHI_START.split("-").map(Number);

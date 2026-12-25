@@ -15,8 +15,8 @@ const DOORS = [
     tamil: "திருப்பாவை · திருவெம்பாவை",
     img: "images/01.jpg",
     text: `The same month, sung two ways. Vaishnavas keep Margazhi with the
-    <em>Thiruppavai</em> and Saivas with the <em>Thiruvempavai</em>. Same dawn, same cold
-    water, same thirty mornings.`
+    <em>Thiruppavai</em>, Saivas with the <em>Thiruvempavai</em>. Both begin before sunrise
+    and run thirty mornings.`
   },
   {
     n: 2,
@@ -25,7 +25,7 @@ const DOORS = [
     img: "images/02.jpg",
     text: `Andal of Srivilliputhur sang the Thiruppavai as a cowherd girl longing for
     Krishna. Manikkavacakar sang the Thiruvempavai in the voice of a young girl longing
-    for Shiva. Both took the same disguise to say the same thing.`
+    for Shiva.`
   },
   {
     n: 3,
@@ -52,7 +52,7 @@ const DOORS = [
     img: "images/05.jpg",
     text: `Verse 29 of the Thiruppavai: <em>Sitranj sirugaale</em> — let us serve you in
     every birth. Verse 19 of the Thiruvempavai: <em>Ungaiyir pillai</em> — let our hands
-    serve only you. Neither asks for anything else.`
+    serve only you.`
   },
   {
     n: 6,
@@ -77,7 +77,7 @@ const DOORS = [
     img: "images/08.jpg",
     text: `At Srirangam, ten days of <em>Pagal Pathu</em> and ten nights of <em>Ra Pathu</em>
     fill the temple with the Alvars' hymns. At Uthirakosamangai, the sandal paste covering
-    the emerald Nataraja is removed for Arudra Darshan — once a year, and only then.`
+    the emerald Nataraja is removed for Arudra Darshan, once a year.`
   },
   {
     n: 9,
@@ -85,17 +85,16 @@ const DOORS = [
     tamil: "வீட்டில்",
     img: "images/09.jpg",
     text: `Wake before dawn. Recite one pasuram, or sing one song. Draw the kolam, light the
-    lamp. Fast on Ekadasi, or on Thiruvathirai, if your health allows. Nothing in either
-    tradition asks for more than that.`
+    lamp. Fast on Ekadasi, or on Thiruvathirai, if your health allows.`
   },
   {
     n: 10,
     title: "Both End With the Same Words",
     tamil: "ஏலோர் எம்பாவாய்",
     img: "images/10.jpg",
-    text: `<em>El or empaavaai.</em> Every verse of the Thiruppavai and every verse of the
-    Thiruvempavai closes on it. Two poets, two centuries apart, two deities — and the same
-    last line, thirty mornings running.`
+    text: `<em>El or empaavaai.</em> It closes every verse of the Thiruppavai and every
+    verse of the Thiruvempavai. Andal sang to Krishna, Manikkavacakar to Shiva, centuries
+    apart.`
   }
 ];
 
@@ -130,6 +129,17 @@ const MARKERS = [
   { key:"krishna",    label:"Lord Krishna — Kali begins", ago: null,   icon:"🪈" },
   { key:"chinmaya",   label:"Swami Chinmayananda born",   ago: null,   icon:"🕉️", date:"1916-05-08" },
   { key:"today",      label:"Today",                      ago: 0,      icon:"📿" }
+];
+
+/* Events older than this kalpa. Years before today. */
+const DEEP = [
+  { label: "The Big Bang",                 ago: 13.787e9, icon: "\u2728" },
+  { label: "The Milky Way forms",          ago: 13.6e9,   icon: "\u{1F30C}" },
+  { label: "The Sun and the Earth form",   ago: 4.54e9,   icon: "\u{1F30D}" },
+  { label: "First life on Earth",          ago: 3.7e9,    icon: "\u{1F9A0}" },
+  { label: "The air turns to oxygen",      ago: 2.4e9,    icon: "\u{1F4A8}" },
+  { label: "This day of Brahma begins",    ago: null,     icon: "\u{1F305}", key: "dawn" },
+  { label: "Today",                        ago: 0,        icon: "\u{1F4FF}" }
 ];
 
 /* ---------------- 3. Quiz ---------------- */
