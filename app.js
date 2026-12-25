@@ -25,7 +25,8 @@ function palette() {
     gold: v("--gold"), goldRgb: v("--gold-rgb"), soft: v("--gold-soft"),
     hi: v("--hi"), dim: v("--ink-dim"), ink: v("--ink"), sink: v("--sink-rgb"),
     day: v("--dial-day"), spent: v("--dial-spent"), night: v("--dial-night"),
-    band1: v("--band1"), band2: v("--band2"), ok: v("--ok")
+    band0: v("--band0"), band1: v("--band1"), band2: v("--band2"),
+    band3: v("--band3"), ok: v("--ok")
   };
 }
 
@@ -94,10 +95,7 @@ function openDoor(n) {
   currentDoor = n;
   opened.add(n); saveDoors();
 
-  $("#modalNum").textContent   = `Door ${String(n).padStart(2, "0")}`;
-  $("#modalTitle").textContent = d.title;
-  $("#modalTamil").textContent = d.tamil;
-  $("#modalBody").innerHTML    = d.text;
+  $("#modalNum").textContent = String(n).padStart(2, "0");
 
   const img = $("#modalImg");
   img.alt = d.title;
@@ -192,10 +190,12 @@ const DAY_FRAC   = ELAPSED / KALPA;                   // 0 → 1 across his waki
    24-hour face is 8.64 billion years: he wakes at 06:00, works the twelve
    daylight hours, and sleeps from 18:00 to 06:00. */
 const CYCLE      = 2 * KALPA;                         // 8,640,000,000 years
-const WAKE_H     = 6, SLEEP_H = 18;
+const WAKE_H     = 6, SLEEP_H = 18, NOON_H = 12;
 const NOW_H      = WAKE_H + DAY_FRAC * 12;            // his o'clock, right now
 const BRAHMA_SEC = CYCLE / 86400;                     // 100,000 of our years
-const hoursAgo   = ago => ago / KALPA * 12;           // our years → his hours
+const hoursAgo   = ago => ago / KALPA * 12;
+const PREV_DAY_END = ELAPSED + KALPA;   /* 18:00 \u2014 where his last day closed */
+           // our years → his hours
 
 function yearsAgoFromDate(iso) {
   const [y, m, d] = iso.split("-").map(Number);
@@ -256,7 +256,7 @@ function drawClock() {
 
   /* what the Earth was doing, on a ring of its own */
   DIAL_BANDS.forEach(b => {
-    const h0 = b.older === null ? WAKE_H : NOW_H - hoursAgo(b.older);
+    const h0 = NOW_H - hoursAgo(b.older === null ? PREV_DAY_END : b.older);
     const h1 = NOW_H - hoursAgo(b.younger);
     p.push(`<path d="${arcPath(C, C, INNER, fh(h0), fh(h1))}" fill="none"
             stroke="${P[b.tone]}" stroke-width="9" stroke-linecap="butt"/>`);
@@ -299,19 +299,20 @@ function drawClock() {
 
 /* ── what the dial shows, written out ── */
 function drawDialLegend() {
-  const hm = h => `${String(Math.floor(h)).padStart(2,"0")}:${String(Math.round(h % 1 * 60)).padStart(2,"0")}`;
+  const hm = h => { const x = ((h % 24) + 24) % 24;
+    return `${String(Math.floor(x)).padStart(2,"0")}:${String(Math.round(x % 1 * 60)).padStart(2,"0")}`; };
   const ahead = h => fmtBig(Math.round((h - NOW_H) / 12 * KALPA));
 
   const bands = DIAL_BANDS.map(b => {
-    const h0 = b.older === null ? WAKE_H : NOW_H - hoursAgo(b.older);
+    const h0 = NOW_H - hoursAgo(b.older === null ? PREV_DAY_END : b.older);
     const h1 = NOW_H - hoursAgo(b.younger);
     const span = b.older === null
-      ? `from the moment he woke until ${fmtBig(b.younger)} years ago`
+      ? `${fmtBig(PREV_DAY_END)} to ${fmtBig(b.younger)} years ago`
       : b.younger === 0
         ? `${fmtBig(b.older)} years ago, up to now`
         : `${fmtBig(b.older)} to ${fmtBig(b.younger)} years ago`;
     return `<div class="dlrow">
-        <span class="sw" style="background:var(--${b.tone === "ok" ? "ok" : b.tone})"></span>
+        <span class="sw" style="background:var(--${b.tone})"></span>
         <span class="nm">${b.label}</span>
         <span class="tx">${span}</span>
         <span class="tm">${hm(h0)}\u2013${hm(h1)}</span>
@@ -319,8 +320,12 @@ function drawDialLegend() {
   }).join("");
 
   const moments = DIAL_MOMENTS.map(m => {
-    const when = m.h === WAKE_H ? `${fmtBig(Math.round(ELAPSED))} years ago`
-                                : `in ${ahead(m.h < WAKE_H ? m.h + 24 : m.h)} years`;
+    /* 18:00 \u2192 00:00 \u2192 06:00 is read as the night before this dawn,
+       so those hours count backwards from it. Noon alone still lies ahead. */
+    const back = m.h <= WAKE_H ? WAKE_H - m.h : WAKE_H + 24 - m.h;
+    const when = m.h === NOON_H
+      ? `in ${ahead(m.h)} years`
+      : `${fmtBig(Math.round(ELAPSED + back / 12 * KALPA))} years ago`;
     return `<div class="dlrow">
         <span class="gl">${m.glyph}</span>
         <span class="nm">${m.label}</span>
@@ -345,9 +350,10 @@ $("#brahmaTime").textContent =
 const hm = h => `${Math.floor(h)}:${String(Math.round(h % 1 * 60)).padStart(2, "0")}`;
 const dinoFrom = NOW_H - hoursAgo(230e6), dinoTo = NOW_H - hoursAgo(66e6);
 $("#brahmaPct").innerHTML =
-  `He woke at <b>06:00</b> and sleeps at <b>18:00</b>. The twelve daylight hours are this
-   kalpa; the twelve dark ones are the dissolution that follows.
-   <br>${fmtBig(Math.floor(ELAPSED))} years gone, ${fmtBig(Math.ceil(KALPA - ELAPSED))} still to come.
+  `He woke at <b>06:00</b> and sleeps at <b>18:00</b>. ${fmtBig(Math.floor(ELAPSED))} years
+   gone, ${fmtBig(Math.ceil(KALPA - ELAPSED))} still to come.
+   <br>The dark hours run up to six, so they hold the night this day was born from.
+   <span style="color:var(--band3)">\u{1F30D} The Earth</span> forms at <b>22:52</b>, during it.
    <br><span style="color:var(--ok)">\u{1F995} The dinosaurs</span> held the dial from
    <b>${hm(dinoFrom)}</b> to <b>${hm(dinoTo)}</b>, ${Math.round(hoursAgo(230e6 - 66e6) * 60)} minutes of his morning.`;
 

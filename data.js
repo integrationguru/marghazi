@@ -7,7 +7,10 @@
    Change if your panchangam says the 17th. */
 const MARGAZHI_START = "2026-12-16";
 
-/* ---------------- 1. The ten doors ---------------- */
+/* ---------------- 1. The ten doors ----------------
+   The cards carry their own words, so the modal shows the picture and
+   nothing else. `title` still names the tile; `tamil` and `text` are kept
+   here for reference and are not displayed. */
 const DOORS = [
   {
     n: 1,
@@ -143,23 +146,28 @@ const DEEP = [
 ];
 
 /* Bands painted on the inner ring of the dial. Years before today;
-   `older: null` means "from the moment he woke". */
+   `older: null` means "from 18:00, where his previous day ended".
+   The run is continuous, so the dark hours before dawn carry the Earth's
+   own beginning \u2014 all of it older than this day of Brahma. */
 const DIAL_BANDS = [
-  { label: "Single cells only", older: null,  younger: 539e6, tone: "band1" },
-  { label: "Animals",           older: 539e6, younger: 0,     tone: "band2" },
-  { label: "Dinosaurs",         older: 230e6, younger: 66e6,  tone: "ok"    }
+  { label: "No Earth yet",      older: null,   younger: 4.54e9, tone: "band0" },
+  { label: "Earth, no life",    older: 4.54e9, younger: 3.7e9,  tone: "band3" },
+  { label: "Single cells only", older: 3.7e9,  younger: 539e6,  tone: "band1" },
+  { label: "Animals",           older: 539e6,  younger: 0,      tone: "band2" },
+  { label: "Dinosaurs",         older: 230e6,  younger: 66e6,   tone: "ok"    }
 ];
 
-/* The four quarters of his day, called out on the rim. */
+/* The four quarters, named on the rim. The dark half is a night of Brahma;
+   read backwards from 06:00 it is the night this day was born from. */
 const DIAL_MOMENTS = [
-  { h: 6,  glyph: "\u2600\uFE0F",  label: "WAKES",
-    note: "the kalpa opens. On Earth the first complex cells are just appearing." },
-  { h: 12, glyph: "\u25C9",         label: "NOON",
-    note: "halfway through his waking day \u2014 about as far ahead as the first dinosaurs are behind." },
   { h: 18, glyph: "\u{1F319}",      label: "SLEEPS",
-    note: "the dissolution begins. The Sun will have boiled the oceans long before." },
+    note: "his previous day ends and the long night begins. The Sun will not form for another 1.7 billion years." },
   { h: 0,  glyph: "\u2726",         label: "MIDNIGHT",
-    note: "the middle of his night, and nothing of this day is left." }
+    note: "deep in that night the Earth is already here, 400 million years old, with oceans on it and nothing alive in them." },
+  { h: 6,  glyph: "\u2600\uFE0F",  label: "WAKES",
+    note: "this kalpa opens \u2014 and finds an Earth that has been turning for 2.6 billion years, its air already turned to oxygen." },
+  { h: 12, glyph: "\u25C9",         label: "NOON",
+    note: "halfway through his waking day, about as far ahead as the first dinosaurs are behind." }
 ];
 
 /* ---------------- 3. Quiz ---------------- */

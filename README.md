@@ -15,11 +15,17 @@ years, one hour 360 million. The dinosaurs held it from 10:50 to 11:18. Rama is
 3 minutes ago, Krishna 51 milliseconds, Swami Chinmayananda 1.1. Today's Julian
 day number and Kali ahargana are on the same page.
 
-The dial carries the Earth's own story on an inner ring — single cells from
-the moment he woke until the Cambrian, animals from there to now, dinosaurs
-laid over them — and names the four quarters of his day on the rim: wakes at
-06:00, noon, sleeps at 18:00, midnight. A legend under the dial gives each one
-in our years. Edit `DIAL_BANDS` and `DIAL_MOMENTS` in `data.js` to change them.
+The dial carries the Earth's own story on an inner ring, running from 18:00
+right round to the hand: no Earth yet, then Earth with no life, single cells,
+animals, and the dinosaurs laid over them. The rim names the four quarters —
+sleeps at 18:00, midnight, wakes at 06:00, noon.
+
+The twelve dark hours run up to 06:00, so the dial reads them as the night this
+day was born from. That is where the Earth's own beginning falls: it forms at
+22:52, 4.54 billion years ago, which makes it older than the day of Brahma it
+is living through. A band with `older: null` starts at 18:00, where his
+previous day closed, 6.29 billion years ago. A legend under the dial gives each
+row in our years. Edit `DIAL_BANDS` and `DIAL_MOMENTS` in `data.js`.
 
 Each zoom strip keeps only the markers belonging to its own scale — anything
 the next strip down can hold is left to that one — so no event is listed twice

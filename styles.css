@@ -29,6 +29,7 @@
   --ok-rgb:95,214,160; --ok-ink:#d8ffe9;  --bad-ink:#ffdcd6;
   --h1a:#fff4dc;     --h1b:#b9792a;
   --glowA:#4a1538;   --glowB:#1d2a4a;
+  --band0:#7b7490;   --band3:#c07a45;
   --band1:#6f7fb8;   --band2:#c88bd0;
   --dial-day:#7d6428; --dial-spent:#e8b647; --dial-night:#191334;
 }
@@ -59,6 +60,7 @@ body[data-theme="day"]{
   --bg0:#f7eedc;     --bg1:#f2e6d0;       --bg2:#ecdfc6;
   --maroon:#7a2a44;
   --ok:#227a52;      --bad:#b03c2a;
+  --band0:#9a94a6;   --band3:#9c5526;
   --band1:#4a5c96;   --band2:#9b4fa8;
   --dial-day:#e6cb8c; --dial-spent:#a9771b; --dial-night:#2f2747;
 }
@@ -250,18 +252,8 @@ code{font-size:.85em;background:rgba(var(--hi-rgb),.07);padding:.1em .4em;border
   font-size:1.6rem;line-height:1;width:2.5rem;height:2.5rem;border-radius:50%;
   cursor:pointer;-webkit-tap-highlight-color:transparent;
 }
-.modalimg{background:var(--panel);line-height:0}
+.modalimg{background:var(--panel);line-height:0;border-radius:15px 15px 0 0;overflow:hidden}
 .modalimg img{width:100%;max-width:100%;height:auto;display:block}
-.modaltext{padding:1.3rem 1.5rem .4rem}
-.modalnum{
-  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--gold);margin:0 0 .4rem;
-}
-.modaltext h2{font-family:var(--serif);font-size:1.85rem;margin:0;font-weight:600}
-.modaltext .tamil{font-family:var(--tamil);color:var(--gold-soft);margin:.3rem 0 .9rem;font-size:1.1rem}
-.modaltext p:last-child{
-  font-family:var(--sans);font-size:.97rem;line-height:1.72;color:var(--ink);
-}
 .modalnav{
   display:flex;gap:.5rem;align-items:center;
   padding:.7rem .8rem .9rem;
@@ -277,6 +269,7 @@ code{font-size:.85em;background:rgba(var(--hi-rgb),.07);padding:.1em .4em;border
   -webkit-tap-highlight-color:transparent;
 }
 .navbtn.home{flex:1;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.navbtn.home #modalNum{opacity:.6;margin-right:.1rem}
 .navbtn:hover{background:rgba(var(--gold-rgb),.15)}
 .navbtn:disabled{opacity:.28;cursor:default}
 

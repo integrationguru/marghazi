@@ -38,8 +38,7 @@
 
 <!-- ───────────── 1. DOORS ───────────── -->
 <section id="doors" class="panel is-on">
-  <p class="lede">One Margazhi, two paths. Ten doors, opened one after another —
-  the Thiruppavai on one side, the Thiruvempavai on the other.</p>
+  <p class="lede">One Margazhi, two paths. Open them in order.</p>
 
   <div class="doorgrid" id="doorgrid"></div>
 
@@ -67,6 +66,10 @@
       <div class="pct" id="brahmaPct"></div>
     </div>
   </div>
+
+  <p class="scalenote">The dark hours run up to six, so they are the night this day was
+  born from. The Earth forms there, at ten to eleven in the evening — older than the
+  day of Brahma it is living through.</p>
 
   <div id="diallegend"></div>
 
@@ -113,15 +116,9 @@
   <div class="modalbox" role="dialog" aria-modal="true">
     <button class="close" id="modalClose" aria-label="Close">×</button>
     <div class="modalimg"><img id="modalImg" alt=""></div>
-    <div class="modaltext">
-      <p class="modalnum" id="modalNum"></p>
-      <h2 id="modalTitle"></h2>
-      <p class="tamil" id="modalTamil"></p>
-      <p id="modalBody"></p>
-    </div>
     <div class="modalnav">
       <button class="navbtn" id="prevDoor" aria-label="Previous door">←</button>
-      <button class="navbtn home" id="modalHome">Home</button>
+      <button class="navbtn home" id="modalHome"><span id="modalNum"></span> · Home</button>
       <button class="navbtn" id="nextDoor" aria-label="Next door">→</button>
     </div>
   </div>
