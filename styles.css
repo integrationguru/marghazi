@@ -362,6 +362,12 @@ body[data-theme="day"] .navbtn.home #modalNum{opacity:.75}
 
 /* ── zoom strips ── */
 .zoom{margin-bottom:2rem}
+.fnote{
+  font-family:var(--sans);font-size:.78rem;line-height:1.6;color:var(--ink-dim);
+  max-width:72ch;margin:-.6rem 0 2.2rem;
+}
+.fnote sup{color:var(--gold);font-weight:600}
+.zit .lb sup{color:var(--gold);font-weight:600;font-size:.72em}
 .zoomhead{
   display:flex;justify-content:space-between;align-items:baseline;
   font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;

@@ -127,7 +127,7 @@ const MARKERS = [
   { key:"hominin",    label:"First hominins",             ago: 7e6,    icon:"🚶" },
   { key:"homo",       label:"The first humans",           ago: 2.8e6,  icon:"🪨" },
   { key:"sapiens",    label:"Homo sapiens",               ago: 300e3,  icon:"👣" },
-  { key:"rama",       label:"Lord Rama \u2014 Treta Yuga, 24th mahayuga", ago: null, icon:"\u{1F3F9}" },
+  { key:"rama",       label:"Lord Rama \u2014 Treta Yuga, 24th mahayuga<sup>*</sup>", ago: null, icon:"\u{1F3F9}" },
   { key:"iceage",     label:"End of the last Ice Age",    ago: 11700,  icon:"🧊" },
   { key:"krishna",    label:"Lord Krishna \u2014 Kali begins, 28th mahayuga", ago: null, icon:"\u{1FA88}" },
   { key:"chinmaya",   label:"Swami Chinmayananda born",   ago: null,   icon:"🕉️", date:"1916-05-08" },
