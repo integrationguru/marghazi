@@ -173,6 +173,31 @@ body{padding-left:11px;padding-right:11px}
   font-family:var(--sans);font-size:1.03rem;line-height:1.7;
   color:var(--ink-dim);max-width:60ch;margin:0 auto 2rem;text-align:center;
 }
+/* the one sum the whole page rests on */
+.eqn{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:.5rem .75rem;max-width:min(44rem,100%);margin:-.6rem auto 1.4rem;text-align:center;
+}
+.eqn span{
+  font-family:var(--serif);font-size:1.3rem;color:var(--gold);
+  padding:.28rem .8rem;border:1px solid rgba(var(--gold-rgb),.35);border-radius:999px;
+  background:rgba(var(--gold-rgb),.07);white-space:nowrap;
+  font-variant-numeric:lining-nums;
+}
+.eqn b{font-family:var(--serif);font-size:1.25rem;color:var(--ink-dim);font-weight:400}
+.eqn em{
+  flex:1 0 100%;font-family:var(--sans);font-style:normal;font-size:.95rem;
+  letter-spacing:.08em;color:var(--ink-dim);margin-top:.15rem;
+}
+.eqn em::before{content:"= ";color:var(--gold)}
+@media(max-width:560px){
+  /* three pills and two signs will not sit on one phone line, so stack them */
+  .eqn{flex-direction:column;gap:.3rem}
+  .eqn span{font-size:1.08rem;padding:.24rem .9rem}
+  .eqn b{font-size:1rem;line-height:1}
+  .eqn em{flex:0 0 auto;margin-top:.4rem}
+}
+
 .muted{color:var(--ink-dim)}
 .tiny{font-size:.78rem}
 code{font-size:.85em;background:rgba(var(--hi-rgb),.07);padding:.1em .4em;border-radius:4px}

@@ -448,8 +448,8 @@ $("#zooms").innerHTML = ZOOMS.map(z => {
       the night before the previous day of Brahma — the dial parks it outside the rim, a whole
       turn back. The Earth formed <strong>4.54 billion</strong> years ago, during the night that
       ended when this day began, and the dial pins it at <strong>22:52</strong>.</p>
-    <p class="deeplede">A day of Brahma runs <strong>4.32 billion</strong> years. Earth is 220
-      million years older than that, so its history does not fit inside one.</p>
+    <p class="deeplede">Earth is <strong>220 million</strong> years older than one day of
+      Brahma, so its history does not fit inside one.</p>
     <div class="ziterms">${rows}</div>`;
 })();
 
