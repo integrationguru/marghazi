@@ -106,6 +106,7 @@ function openDoor(n) {
   img.src = d.img;
 
   showWords(wordsOn);                  // whatever the reader last chose, kept
+  $(".modalbox").scrollTop = 0;        // every door opens at the top of its card
   $("#prevDoor").disabled = n <= 1;
   $("#nextDoor").disabled = n >= DOORS.length;
   $("#modal").hidden = false;
@@ -116,15 +117,21 @@ function openDoor(n) {
    reader can call the writing up, and the choice sticks across doors. */
 const WORDS_KEY = "marghazi.words";
 let wordsOn = localStorage.getItem(WORDS_KEY) === "1";
-function showWords(on) {
+function showWords(on, reveal) {
   wordsOn = on;
   $("#modalText").hidden = !on;
   const b = $("#modalWords");
   b.setAttribute("aria-pressed", String(on));
   b.setAttribute("aria-label", on ? "Hide the words" : "Show the words");
   localStorage.setItem(WORDS_KEY, on ? "1" : "0");
+  /* A portrait card is taller than the screen, so the writing opens below
+     the fold. Without this the button looks like it does nothing. */
+  if (on && reveal) {
+    const box = $(".modalbox");
+    box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
+  }
 }
-$("#modalWords").addEventListener("click", () => showWords(!wordsOn));
+$("#modalWords").addEventListener("click", () => showWords(!wordsOn, true));
 
 /* Inline SVG stand-in until real photographs are dropped into images/ */
 function placeholder(d) {
@@ -396,14 +403,19 @@ clockReady = true;
 
 
 const hm = h => `${Math.floor(h)}:${String(Math.round(h % 1 * 60)).padStart(2, "0")}`;
-const dinoFrom = NOW_H - hoursAgo(230e6), dinoTo = NOW_H - hoursAgo(66e6);
-$("#brahmaPct").innerHTML =
-  `Read every hour on the face as the past. The dark half runs up to six, so it holds
-   the night this day was born from \u2014 which is where
-   <span style="color:var(--band3)">\u{1F30D} the Earth</span> forms, at <b>22:52</b>.
-   The <span style="color:var(--ok)">\u{1F995} dinosaurs</span> had
-   <b>${hm(dinoFrom)}</b> to <b>${hm(dinoTo)}</b>, ${Math.round(hoursAgo(230e6 - 66e6) * 60)} minutes of his morning.
-   Everything we have a name for happens inside the last tick, so the dial zooms three more times.`;
+const minsAgo = ago => Math.round(hoursAgo(ago) * 60);
+
+/* Plain sentences. The hours on the face mean nothing until someone says
+   them out loud in minutes. */
+$("#brahmaPct").innerHTML = [
+  ["\u{1F30D}", `The Earth was born at <b>22:52</b> \u2014 just before eleven last night.`],
+  ["\u{1F995}", `Dinosaurs turned up <b>${minsAgo(230e6)} minutes ago</b> and were gone
+                  <b>${minsAgo(66e6)} minutes ago</b>.`],
+  ["\u{1F463}", `The first humans, <b>${minsAgo(2.8e6) < 1
+                  ? Math.round(hoursAgo(2.8e6) * 3600) + " seconds" : minsAgo(2.8e6) + " minutes"} ago</b>.`],
+  ["\u{1F3F9}", `Rama, <b>${minsAgo(RAMA_AGO)} minutes ago</b>. Krishna, <b>${
+                  Math.round(hoursAgo(KALI_YEARS) * 3600 * 1000)} milliseconds ago</b>.`]
+].map(([g, t]) => `<span class="df"><i>${g}</i><span>${t}</span></span>`).join("");
 
 /* ── zoom strips ── */
 /* Each strip keeps the markers that belong to its own scale: anything the
@@ -466,8 +478,6 @@ $("#zooms").innerHTML = ZOOMS.map(z => {
       the night before the previous day of Brahma — the dial parks it outside the rim, a whole
       turn back. The Earth formed <strong>4.54 billion</strong> years ago, during the night that
       ended when this day began, and the dial pins it at <strong>22:52</strong>.</p>
-    <p class="deeplede">Earth is <strong>220 million</strong> years older than one day of
-      Brahma, so its history does not fit inside one.</p>
     <div class="ziterms">${rows}</div>`;
 })();
 
@@ -570,5 +580,5 @@ function finish() {
   $("#quizPlay").hidden = true; $("#quizDone").hidden = false;
   $("#doneTitle").textContent  = all ? "All five \u{1FA94}" : "Done";
   $("#finalScore").textContent = `${right} / ${QUESTIONS.length}`;
-  $("#finalBreak").textContent = all ? "" : "The ten doors have the rest.";
+  $("#finalBreak").textContent = all ? "" : "Margazhi 10 has the rest.";
 }

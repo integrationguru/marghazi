@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Margazhi · Thiruppavai &amp; Thiruvempavai</title>
-<meta name="description" content="One Margazhi, two paths — ten cards on the Thiruppavai and the Thiruvempavai, where today sits in Brahma's day, and a five-question quiz.">
+<meta name="description" content="One Margazhi, two paths — ten cards on the Thiruppavai and the Thiruvempavai, where today sits in Brahma's day, and a ten-question quiz.">
 <meta name="theme-color" content="#140a1e">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Tamil:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=202612252306">
 </head>
 <body>
 
@@ -78,13 +78,11 @@
 <section id="quiz" class="panel">
 
   <div id="quizStart" class="quizcard">
-    <h2>Five questions</h2>
-    <p class="lede">No clock, no score. Every answer comes with the reason behind it.</p>
     <button class="bigbtn" id="startQuiz">Begin</button>
   </div>
 
   <div id="quizPlay" class="quizcard" hidden>
-    <div class="qhead"><span id="qCount">1 / 5</span></div>
+    <div class="qhead"><span id="qCount">1 / 10</span></div>
     <h2 id="qText"></h2>
     <div class="answers" id="answers"></div>
     <p class="qnote" id="qNote" hidden></p>
@@ -107,7 +105,7 @@
   <div class="modalbox" role="dialog" aria-modal="true">
     <button class="close" id="modalClose" aria-label="Close">×</button>
     <button class="words" id="modalWords" aria-pressed="false"
-            aria-controls="modalText" aria-label="Show the words">அ</button>
+            aria-controls="modalText" title="Show or hide the words"><span>A</span>Words</button>
     <div class="modalimg"><img id="modalImg" alt=""></div>
     <div class="modaltext" id="modalText" hidden>
       <h3 id="modalTitle"></h3>
@@ -131,7 +129,7 @@
   <button data-go="__top"><span class="di">↑</span>Top</button>
 </nav>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=202612252306"></script>
+<script src="app.js?v=202612252306"></script>
 </body>
 </html>

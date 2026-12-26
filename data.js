@@ -8,7 +8,7 @@
 const MARGAZHI_START = "2026-12-16";
 
 /* ---------------- 1. The ten doors ----------------
-   A card opens as a picture on its own. The \u0b85 button in the corner calls
+   A card opens as a picture on its own. The "A Words" button in the corner calls
    up `title`, `tamil` and `text` underneath it, and that choice is kept for
    the next door. */
 const DOORS = [
@@ -215,6 +215,38 @@ const QUESTIONS = [
     a: ["Srirangam", "Srivilliputhur", "Uthirakosamangai", "Chidambaram"],
     correct: 1,
     note: "Srivilliputhur. Its gopuram is the emblem on the Tamil Nadu state seal."
+  },
+
+  /* the five that follow are harder */
+  {
+    q: "In the Bhagavad Gita, Krishna names one month as himself. Which?",
+    a: ["Vaishakha", "Margashirsha", "Kartika", "Shravana"],
+    correct: 1,
+    note: "Margashirsha \u2014 Margazhi. \u201cOf months I am Margashirsha\u201d, Gita 10.35, in the chapter where he names what he is the best of."
+  },
+  {
+    q: "Andal left a second and longer work besides the Thiruppavai. Which?",
+    a: ["Nachiyar Thirumozhi", "Periya Thirumozhi", "Thiruvasagam", "Thiruviruttam"],
+    correct: 0,
+    note: "Nachiyar Thirumozhi, 143 verses. Periya Thirumozhi is Thirumangai Azhvar's, Thiruviruttam is Nammazhvar's, and the Thiruvasagam is Manikkavacakar's."
+  },
+  {
+    q: "Which Thiruppavai verse calls on the Lord who grew tall and measured the worlds?",
+    a: ["Margazhi thingal, the 1st", "Ongi ulagalandha, the 3rd", "Koodaarai vellum, the 27th", "Vanga kadal kadaintha, the 30th"],
+    correct: 1,
+    note: "Ongi ulagalandha \u2014 the third. It calls on Trivikrama, the dwarf who took three strides across the worlds."
+  },
+  {
+    q: "Manikkavacakar is held to have sung the Thiruvempavai at which temple town?",
+    a: ["Thiruvannamalai", "Thiruperunturai", "Chidambaram", "Madurai"],
+    correct: 0,
+    note: "Thiruvannamalai, which still keeps the Thiruvempavai festival through Margazhi. Thiruperunturai is where he was first taken as a disciple, and Chidambaram where he settled."
+  },
+  {
+    q: "The last Thiruppavai verse signs itself. Whose daughter does Andal call herself?",
+    a: ["Nathamuni", "Nammazhvar", "Periyazhvar", "Thirumangai Azhvar"],
+    correct: 2,
+    note: "Periyazhvar \u2014 Pattarpiran, who found her under the tulasi at Srivilliputhur and raised her. The thirtieth verse names him, and names her Kothai."
   }
 ];
 

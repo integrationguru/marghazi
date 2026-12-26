@@ -7,7 +7,7 @@ Thiruppavai sung to Vishnu with the Thiruvempavai sung to Shiva. Door 1 opens
 first; each one unlocks the next, and an opened door keeps its card as the tile.
 
 A card opens as a picture on its own, since the artwork carries its own words.
-The அ button in the top corner calls up the title, the Tamil and the gloss
+The "A Words" button in the top corner calls up the title, the Tamil and the gloss
 underneath it — `title`, `tamil` and `text` in `DOORS`. That choice is kept
 for the next door, along with progress, in the browser.
 
@@ -52,9 +52,9 @@ Then it zooms back out. The Big Bang and the formation of the Earth both
 predate this kalpa, so a second band shows the day and the two nights before
 this morning and marks where each one falls.
 
-**Quiz** — five questions on the ten cards. No clock and no score kept; each
-answer comes with the reason behind it. Everything a player needs is behind the
-doors.
+**Quiz** — ten questions. The first five are on the ten cards; the five after
+them are harder, and go past what the cards say. No clock and no score kept,
+and every answer comes with the reason behind it.
 
 Two themes, **daylight** and **night**, on the sun/moon button top right.
 Daylight is the default — the parchment matches the cards — and the choice is
