@@ -42,8 +42,8 @@ function showPanel(name, scroll = true) {
   if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* bottom dock: the tabs scroll away on a phone, this does not */
-$$("#dock button").forEach(b => b.onclick = () => {
+/* bottom dock, plus any other button carrying data-go */
+$$("[data-go]").forEach(b => b.onclick = () => {
   if (b.dataset.go === "__top") {
     window.scrollTo({ top: 0, behavior: "smooth" });
     return;
@@ -497,22 +497,6 @@ const SAMVATSARA_NOW = (() => {
   return SV[(((y - 1987) % 60) + 60) % 60];
 })();
 
-/* ── readouts ── */
-const margazhiDay = (() => {
-  const [y, m, d] = MARGAZHI_START.split("-").map(Number);
-  return JD_TODAY - jdn(y, m, d) + 1;
-})();
-const pasuram = margazhiDay >= 1 && margazhiDay <= 30 ? PASURAMS[margazhiDay - 1] : null;
-
-$("#readouts").innerHTML = [
-  ["Today", now.toLocaleDateString(undefined, { weekday:"long", year:"numeric", month:"long", day:"numeric" }), ""],
-  ["Julian day number", JD_TODAY.toLocaleString(), "days since 1 Jan 4713 BCE"],
-  ["Kali ahargana", Math.floor(AHARGANA).toLocaleString(), "days since 18 Feb 3102 BCE"],
-  ["Kali year", (Math.floor(KALI_YEARS) + 1).toLocaleString(), `of 432,000 \u00b7 ${SAMVATSARA_NOW}`],
-  ["Margazhi", pasuram ? `Day ${margazhiDay}` : "—", pasuram ? `pasuram ${margazhiDay} · ${pasuram}` : "outside the month"],
-  ["Brahma's clock", `${String(Math.floor(NOW_H)).padStart(2,"0")}:${
-     String(Math.floor(NOW_H % 1 * 60)).padStart(2,"0")}`, "awake since 06:00"]
-].map(([k, v, s]) => `<div class="ro"><div class="k">${k}</div><div class="v">${v}${s ? `<small>${s}</small>` : ""}</div></div>`).join("");
 
 /* ── number formatting ── */
 function fmtBig(n) {
@@ -769,17 +753,16 @@ function finish() {
   /* Read top to bottom it is a descent: his half-life, his year, his month,
      his day, and then every division inside that day until it is this
      morning. */
-  const bYear = Math.floor(BRAHMA_AGE_YEARS / BRAHMA_YR) + 1;
   const rows = [
     ["Parārdha",     "द्वितीय",        `the second half of Brahma's hundred years`],
-    ["His year",     "एकपञ्चाशत्तम",   `${bYear} of 100`],
     ["His month",    ORDD[bMonth][0],  `${ORDD[bMonth][2]} of his twelve`],
     ["His day",      ORDD[bDay][0],    `${ORDD[bDay][2]} of his 360 — one kalpa, 4.32 billion of ours`],
     ["Kalpa",        "श्वेतवराह",       `Śveta Varāha, the name this day of Brahma goes by`],
     ["Manvantara",   "वैवस्वत",         `Vaivasvata — the 7th of the 14 manvantaras in this kalpa`],
     ["Mahāyuga",     "अष्टाविंशतितम",  `the 28th of the 71 mahayugas in this manvantara`],
     ["Yuga",         "कलियुग",         `Kali, the fourth yuga of this mahayuga — ${ORDD[pada4][2]} pāda`],
-    ["Kali year",    "",               `${kaliYr.toLocaleString()} of the 432,000 Kali runs for`],
+    ["Kali year",    kaliYr.toLocaleString(),
+                                       `of the 432,000 Kali runs for`],
     ["Saṁvatsara",   samv[0],          `${samv[1]} — number ${sIdx + 1} of the sixty-year cycle`],
     ["Ayana",        ayan[4],          ayan[3]],
     ["Ṛtu",          rit[0],           `${rit[2]} — the season of two solar months`],
@@ -791,6 +774,8 @@ function finish() {
     ["Nakṣatra",     NAK[nk][0],       `${NAK[nk][2]}, pāda ${pada}`],
     ["Yoga",         yog[0],           `${yog[1]} — one of the twenty-seven yogas`],
     ["Karaṇa",       kar[0],           `${kar[1]} — the karana filling this half-tithi`],
+    ["Julian day number", JD_TODAY.toLocaleString(), `days since 1 January 4713 BCE`],
+    ["Kali ahargana", Math.floor(AHARGANA).toLocaleString(), `days since 18 February 3102 BCE`],
     ["And so, today", "अद्य",          `${now.toLocaleDateString(undefined, { weekday:"long",
                        year:"numeric", month:"long", day:"numeric" })} — ${
                        String(Math.floor(NOW_H)).padStart(2,"0")}:${

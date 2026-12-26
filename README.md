@@ -16,8 +16,9 @@ is another of equal length, so one full turn of the face is 8.64 billion years:
 he wakes at 06:00, works the twelve daylight hours, and sleeps the twelve dark
 ones. It is 11:28 in the morning. One second on that face is 100,000 of our
 years, one hour 360 million. The dinosaurs held it from 10:50 to 11:18. Rama is
-3 minutes ago, Krishna 51 milliseconds, Swami Chinmayananda 1.1. Today's Julian
-day number and Kali ahargana are on the same page.
+3 minutes ago, Krishna 51 milliseconds, Swami Chinmayananda 1.1. The page ends
+by sending you to the Sankalpam, which carries the Julian day number and the
+Kali ahargana.
 
 Everything the dial knows is written on the dial. The Earth's own story runs
 on an inner ring from 18:00 right round to the hand — no Earth yet, then Earth
