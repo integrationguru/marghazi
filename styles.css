@@ -320,6 +320,14 @@ code{font-size:.85em;background:rgba(var(--hi-rgb),.07);padding:.1em .4em;border
 .navbtn.home #modalNum{opacity:.6;margin-right:.1rem}
 .navbtn:hover{background:rgba(var(--gold-rgb),.15)}
 .navbtn:disabled{opacity:.28;cursor:default}
+/* on parchment the tan pad all but vanishes, so daylight fills them instead */
+body[data-theme="day"] .navbtn{
+  background:var(--on-tint);border-color:var(--on-tint);color:var(--on-fill);
+}
+body[data-theme="day"] .navbtn:hover:not(:disabled){
+  background:var(--fill);border-color:var(--fill);
+}
+body[data-theme="day"] .navbtn.home #modalNum{opacity:.75}
 
 /* ── ladder ── */
 .ladder{list-style:none;padding:0;margin:0 0 2.4rem;counter-reset:l}
@@ -488,6 +496,10 @@ footer{
 .dock .di{font-size:1.2rem;line-height:1}
 .dock button.is-on{color:var(--gold);background:rgba(var(--gold-rgb),.11)}
 .dock button.is-on .di{text-shadow:0 0 10px rgba(var(--gold-rgb),.7)}
+/* same on the dock: full ink for the rest, a filled pill for where you are */
+body[data-theme="day"] .dock button{color:var(--ink)}
+body[data-theme="day"] .dock button.is-on{color:var(--on-fill);background:var(--fill)}
+body[data-theme="day"] .dock button.is-on .di{text-shadow:none}
 @media(max-width:420px){ .dock button{font-size:.55rem;letter-spacing:.05em} }
 @media(max-width:760px){
   .dock{display:flex}
