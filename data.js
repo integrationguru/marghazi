@@ -182,6 +182,15 @@ const DIAL_MOMENTS = [
     note: "halfway through his waking day, about as far ahead as the first dinosaurs are behind." }
 ];
 
+/* ---------------- 2b. Sankalpa ----------------
+   Where the reciter stands. North America sits in Krauncha dvipa, Ramanaka
+   varsha, Aindra khanda, west of Meru. Change the last two lines for another
+   town; the rest of the address is computed. */
+const SANKALPA_PLACE = {
+  deva: "\u0915\u094d\u0930\u094c\u091e\u094d\u091a\u0926\u094d\u0935\u0940\u092a\u0947 \u0930\u092e\u0923\u0915\u0935\u0930\u094d\u0937\u0947 \u0910\u0928\u094d\u0926\u094d\u0930\u0916\u0923\u094d\u0921\u0947 \u092e\u0947\u0930\u094b\u0903 \u092a\u0936\u094d\u091a\u093f\u092e\u0926\u093f\u0917\u094d\u092d\u093e\u0917\u0947 \u0909\u0924\u094d\u0924\u0930-\u0905\u092e\u0947\u0930\u093f\u0915\u093e-\u0926\u0947\u0936\u0947 \u092e\u093f\u0936\u093f\u0917\u0928-\u092a\u094d\u0930\u093e\u0928\u094d\u0924\u0947 \u0915\u094d\u092f\u093e\u0923\u094d\u091f\u0928\u094d-\u0928\u0917\u0930\u0947",
+  iast: "krau\u00f1ca-dv\u012bpe rama\u1e47aka-var\u1e63e aindra-kha\u1e47\u1e0de mero\u1e25 pa\u015bcima-dig-bh\u0101ge uttara-amerik\u0101-de\u015be mi\u015bigan-pr\u0101nte ky\u0101\u1e47\u16adan-nagare"
+};
+
 /* ---------------- 3. Quiz ---------------- */
 const QUIZ_SECONDS = 20;
 

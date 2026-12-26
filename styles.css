@@ -456,13 +456,13 @@ code{font-size:.85em;background:rgba(var(--hi-rgb),.07);padding:.1em .4em;border
 .themebtn{
   position:fixed;top:20px;right:20px;z-index:58;
   width:42px;height:42px;border-radius:50%;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
   border:1px solid rgba(var(--gold-rgb),.5);
-  background:rgba(var(--hi-rgb),.09);
-  backdrop-filter:blur(6px);
+  background:var(--panel);
+  box-shadow:0 2px 12px rgba(var(--sink-rgb),.42);
   -webkit-tap-highlight-color:transparent;
 }
-.themebtn:hover{background:rgba(var(--gold-rgb),.2)}
+.themebtn:hover{background:var(--panel-2)}
 @media(max-width:480px){ .themebtn{top:14px;right:14px;width:38px;height:38px} }
 
 footer{
@@ -507,3 +507,67 @@ footer{
   .ladder li{flex-direction:column;gap:.1rem}
   .ladder .lk{min-width:0}
 }
+
+/* ── panchangam ── */
+.sankalpa{
+  max-width:860px;margin:3rem auto 1rem;padding:1.6rem 1.3rem 1.4rem;
+  border-top:1px solid rgba(var(--gold-rgb),.35);
+  border-bottom:1px solid rgba(var(--gold-rgb),.35);
+  background:linear-gradient(180deg,rgba(var(--gold-rgb),.06),transparent 60%);
+}
+.sankalpa h2{
+  font-family:var(--tamil);font-size:1.35rem;font-weight:600;color:var(--gold);
+  text-align:center;margin:0 0 1.1rem;
+}
+.sankalpa h2 span{
+  display:block;font-family:var(--sans);font-size:.68rem;font-weight:600;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--ink-dim);margin-top:.3rem;
+}
+.skbox{
+  background:var(--card);border:1px solid rgba(var(--gold-rgb),.38);border-radius:14px;
+  box-shadow:inset 0 0 0 3px rgba(var(--gold-rgb),.08);
+  padding:1.5rem 1.4rem 1.2rem;margin:0 auto 1.4rem;max-width:62ch;
+}
+.skrecite{
+  font-family:var(--serif);font-size:1.12rem;line-height:1.95;
+  color:var(--ink);text-align:center;margin:0;
+}
+.skrecite b{color:var(--gold);font-weight:600;font-style:normal}
+.skgrid{
+  display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  margin:0 auto;
+}
+.skrow{
+  background:var(--card);border:1px solid rgba(var(--gold-rgb),.38);border-radius:11px;
+  padding:.85rem .95rem;box-shadow:inset 0 0 0 3px rgba(var(--gold-rgb),.08);
+}
+.skrow .sk{
+  display:block;font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.3rem;
+}
+.skrow .dv{
+  display:block;font-family:"Noto Serif Devanagari",serif;font-size:1.15rem;
+  color:var(--ink);line-height:1.5;
+}
+.skrow .en{
+  display:block;font-family:var(--sans);font-size:.74rem;color:var(--ink-dim);
+  line-height:1.45;margin-top:.22rem;
+}
+.sknote{
+  font-family:var(--sans);font-size:.78rem;line-height:1.6;color:var(--ink-dim);
+  text-align:center;max-width:58ch;margin:1.3rem auto 0;
+}
+@media(max-width:560px){ .skrecite{font-size:1rem;line-height:1.85} }
+.skdeva{
+  font-family:"Noto Serif Devanagari",serif;font-size:1.12rem;line-height:2.1;
+  color:var(--ink);text-align:center;max-width:58ch;margin:0 auto 1.1rem;
+}
+.skdeva b{color:var(--gold);font-weight:600}
+.skrecite{font-size:.92rem;font-style:italic;color:var(--ink-dim);line-height:1.85}
+.skrecite b{font-style:normal}
+@media(max-width:560px){ .skdeva{font-size:1.02rem;line-height:2} }
+.skrow.arrive{
+  grid-column:1/-1;border-color:rgba(var(--gold-rgb),.75);
+  background:linear-gradient(170deg,rgba(var(--gold-rgb),.16),var(--card));
+}
+.skrow.arrive .en{font-size:.92rem;color:var(--ink)}

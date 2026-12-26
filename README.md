@@ -44,6 +44,26 @@ is what it calls itself on the face — keep it short, since a band only has as
 much room as its own arc. Leave `on` out and the band goes unwritten, which is
 what the dinosaurs do: their pin already names them.
 
+**Sankalpam** — at the foot of every page, the address a reciter speaks before
+anything else, in Devanagari with the roman under it. It descends: the second
+half of Brahma's hundred, his 51st year, his first month, his first day —
+which is the Shveta Varaha kalpa — the 7th manvantara of the 14 inside it, the
+28th mahayuga of the 71 inside that, Kali Yuga in its first pada, year 5,128,
+the samvatsara Parabhava, and then ayana, ritu, masa, paksha, tithi, vasara,
+nakshatra, yoga, karana, arriving at today.
+
+Everything down to the yuga is counted from the same kalpa arithmetic the
+clock runs on. The tithi, nakshatra, yoga and karana are computed in the
+browser from the Sun's and Moon's longitudes — Meeus, chapters 25 and 47 —
+read against the Lahiri ayanamsa. Checked against published panchangams: for
+26 December 2026 it gives Krishna Tritiya, Pushya, Vaidhriti, which is what
+they give. The lunar month is named both ways, since counting from the new
+moon and from the full moon disagree through the waning fortnight.
+
+The place is `SANKALPA_PLACE` in `data.js` — Krauncha dvipa, Ramanaka varsha,
+Aindra khanda, west of Meru, which is how North America is named. Change the
+last two words for another town.
+
 Each zoom strip keeps only the markers belonging to its own scale — anything
 the next strip down can hold is left to that one — so no event is listed twice
 and each strip shows what that magnification is for.
