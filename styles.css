@@ -130,10 +130,6 @@ body{padding-left:11px;padding-right:11px}
     linear-gradient(90deg,transparent,rgba(var(--gold-rgb),.75) 22%,rgba(var(--gold-rgb),.75) 78%,transparent) center/100% 1px no-repeat,
     radial-gradient(circle at 50% 50%, var(--gold) 0 3px, transparent 3.5px) center/100% 100% no-repeat;
 }
-.eyebrow{
-  font-size:.74rem;letter-spacing:.17em;text-transform:uppercase;
-  color:var(--gold);margin:0 0 1rem;font-weight:500;
-}
 .site-head h1{
   font-family:var(--tamil);font-weight:600;
   font-size:clamp(2.8rem,11vw,4.6rem);

@@ -514,10 +514,6 @@ $("#readouts").innerHTML = [
      String(Math.floor(NOW_H % 1 * 60)).padStart(2,"0")}`, "awake since 06:00"]
 ].map(([k, v, s]) => `<div class="ro"><div class="k">${k}</div><div class="v">${v}${s ? `<small>${s}</small>` : ""}</div></div>`).join("");
 
-$("#todayLine").textContent = pasuram
-  ? `Margazhi day ${margazhiDay} · pasuram ${margazhiDay} · ${pasuram}`
-  : now.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
-
 /* ── number formatting ── */
 function fmtBig(n) {
   if (n >= 1e12) return (n / 1e12).toFixed(2).replace(/\.?0+$/, "") + " trillion";
