@@ -488,6 +488,7 @@ footer{
 .dock .di{font-size:1.2rem;line-height:1}
 .dock button.is-on{color:var(--gold);background:rgba(var(--gold-rgb),.11)}
 .dock button.is-on .di{text-shadow:0 0 10px rgba(var(--gold-rgb),.7)}
+@media(max-width:420px){ .dock button{font-size:.55rem;letter-spacing:.05em} }
 @media(max-width:760px){
   .dock{display:flex}
   body{padding-bottom:5.6rem}
@@ -509,12 +510,7 @@ footer{
 }
 
 /* ── panchangam ── */
-.sankalpa{
-  max-width:860px;margin:3rem auto 1rem;padding:1.6rem 1.3rem 1.4rem;
-  border-top:1px solid rgba(var(--gold-rgb),.35);
-  border-bottom:1px solid rgba(var(--gold-rgb),.35);
-  background:linear-gradient(180deg,rgba(var(--gold-rgb),.06),transparent 60%);
-}
+.sankalpa h2{margin-top:.4rem}
 .sankalpa h2{
   font-family:var(--tamil);font-size:1.35rem;font-weight:600;color:var(--gold);
   text-align:center;margin:0 0 1.1rem;
@@ -552,10 +548,6 @@ footer{
 .skrow .en{
   display:block;font-family:var(--sans);font-size:.74rem;color:var(--ink-dim);
   line-height:1.45;margin-top:.22rem;
-}
-.sknote{
-  font-family:var(--sans);font-size:.78rem;line-height:1.6;color:var(--ink-dim);
-  text-align:center;max-width:58ch;margin:1.3rem auto 0;
 }
 @media(max-width:560px){ .skrecite{font-size:1rem;line-height:1.85} }
 .skdeva{

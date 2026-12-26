@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Tamil:wght@400;600&family=Noto+Serif+Devanagari:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612252322">
+<link rel="stylesheet" href="styles.css?v=202612260510">
 </head>
 <body>
 
@@ -32,6 +32,7 @@
   <button role="tab" class="tab is-on" data-panel="doors"  aria-selected="true">Margazhi 10</button>
   <button role="tab" class="tab"       data-panel="time"   aria-selected="false">Brahma's Clock</button>
   <button role="tab" class="tab"       data-panel="quiz"   aria-selected="false">Quiz</button>
+  <button role="tab" class="tab"       data-panel="sankalpam" aria-selected="false">Sankalpam</button>
 </nav>
 
 <main>
@@ -120,14 +121,14 @@
   </div>
 </div>
 
-<section class="sankalpa" id="sankalpa" aria-label="Panchangam">
+<!-- ───────────── 4. SANKALPAM ───────────── -->
+<section id="sankalpam" class="panel sankalpa">
   <h2>ஸங்கல்பம் <span>Sankalpam</span></h2>
   <div class="skbox">
     <p class="skdeva" id="skDeva"></p>
     <p class="skrecite" id="skRecite"></p>
   </div>
   <div class="skgrid" id="skGrid"></div>
-  <p class="sknote" id="skNote"></p>
 </section>
 
 <footer>🪔 Margazhi · Thiruppavai &amp; Thiruvempavai</footer>
@@ -136,10 +137,11 @@
   <button data-go="doors"><span class="di">⌂</span>Home</button>
   <button data-go="time"><span class="di">◷</span>Clock</button>
   <button data-go="quiz"><span class="di">✦</span>Quiz</button>
+  <button data-go="sankalpam"><span class="di">ॐ</span>Sankalpam</button>
   <button data-go="__top"><span class="di">↑</span>Top</button>
 </nav>
 
-<script src="data.js?v=202612252322"></script>
-<script src="app.js?v=202612252322"></script>
+<script src="data.js?v=202612260510"></script>
+<script src="app.js?v=202612260510"></script>
 </body>
 </html>

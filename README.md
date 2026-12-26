@@ -1,6 +1,6 @@
 # Margazhi · Thiruppavai & Thiruvempavai
 
-A single page for Margazhi chanting, in three parts.
+A single page for Margazhi chanting, in four parts.
 
 **Margazhi 10** — one Margazhi, two paths: ten portrait cards comparing the
 Thiruppavai sung to Vishnu with the Thiruvempavai sung to Shiva. Door 1 opens
@@ -44,8 +44,8 @@ is what it calls itself on the face — keep it short, since a band only has as
 much room as its own arc. Leave `on` out and the band goes unwritten, which is
 what the dinosaurs do: their pin already names them.
 
-**Sankalpam** — at the foot of every page, the address a reciter speaks before
-anything else, in Devanagari with the roman under it. It descends: the second
+**Sankalpam** — its own tab, the address a reciter speaks before anything
+else, in Devanagari with the roman under it. It descends: the second
 half of Brahma's hundred, his 51st year, his first month, his first day —
 which is the Shveta Varaha kalpa — the 7th manvantara of the 14 inside it, the
 28th mahayuga of the 71 inside that, Kali Yuga in its first pada, year 5,128,

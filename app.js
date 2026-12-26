@@ -675,10 +675,6 @@ function finish() {
   const VARA = [["भानु","bhānu","Sunday"],["इन्दु","indu","Monday"],["भौम","bhauma","Tuesday"],
     ["सौम्य","saumya","Wednesday"],["गुरु","guru","Thursday"],["भृगु","bhṛgu","Friday"],
     ["स्थिर","sthira","Saturday"]];
-  const RASHI = [["मेष","meṣa","Meṣa"],["वृषभ","vṛṣabha","Vṛṣabha"],["मिथुन","mithuna","Mithuna"],
-    ["कर्क","karka","Karka"],["सिंह","siṁha","Siṁha"],["कन्या","kanyā","Kanyā"],["तुला","tulā","Tulā"],
-    ["वृश्चिक","vṛścika","Vṛścika"],["धनुर्","dhanur","Dhanus"],["मकर","makara","Makara"],
-    ["कुम्भ","kumbha","Kumbha"],["मीन","mīna","Mīna"]];
   const LUNAR = [["चैत्र","caitra"],["वैशाख","vaiśākha"],["ज्येष्ठ","jyeṣṭha"],["आषाढ","āṣāḍha"],
     ["श्रावण","śrāvaṇa"],["भाद्रपद","bhādrapada"],["आश्विन","āśvina"],["कार्तिक","kārtika"],
     ["मार्गशीर्ष","mārgaśīrṣa"],["पौष","pauṣa"],["माघ","māgha"],["फाल्गुन","phālguna"]];
@@ -725,7 +721,6 @@ function finish() {
   const nk   = Math.floor(mSid / (360 / 27));
   const pada = Math.floor(mSid % (360 / 27) / (360 / 108)) + 1;
   const yog  = YOGA[Math.floor(nm(mSid + sSid) / (360 / 27))];
-  const rash = Math.floor(sSid / 30);
   const wd   = now.getDay();
 
   /* The lunar month is named for the sign the Sun held at the new moon that
@@ -751,7 +746,6 @@ function finish() {
   const bDayF  = ELAPSED / (2 * KALPA);
   const bDay   = Math.floor(bDayF) + 1, bMonth = Math.floor(bDayF / 30) + 1;
   const kaliYr = Math.floor(KALI_YEARS) + 1;
-  const margazhiDayNo = JD_TODAY - jdn(...MARGAZHI_START.split("-").map(Number)) + 1;
 
   const b = x => `<b>${x}</b>`;
 
@@ -781,28 +775,26 @@ function finish() {
      morning. */
   const bYear = Math.floor(BRAHMA_AGE_YEARS / BRAHMA_YR) + 1;
   const rows = [
-    ["Parārdha",     "द्वितीय",        `the second half of his hundred years`],
+    ["Parārdha",     "द्वितीय",        `the second half of Brahma's hundred years`],
     ["His year",     "एकपञ्चाशत्तम",   `${bYear} of 100`],
     ["His month",    ORDD[bMonth][0],  `${ORDD[bMonth][2]} of his twelve`],
     ["His day",      ORDD[bDay][0],    `${ORDD[bDay][2]} of his 360 — one kalpa, 4.32 billion of ours`],
-    ["Kalpa",        "श्वेतवराह",       `Śveta Varāha, the name this day goes by`],
-    ["Manvantara",   "वैवस्वत",         `Vaivasvata — the 7th of the 14 inside it`],
-    ["Mahāyuga",     "अष्टाविंशतितम",  `the 28th of the 71 inside that`],
-    ["Yuga",         "कलियुग",         `Kali, the fourth — ${ORDD[pada4][2]} pāda`],
-    ["Kali year",    "",               `${kaliYr.toLocaleString()} of 432,000`],
-    ["Saṁvatsara",   samv[0],          `${samv[1]} — number ${sIdx + 1} of the sixty`],
+    ["Kalpa",        "श्वेतवराह",       `Śveta Varāha, the name this day of Brahma goes by`],
+    ["Manvantara",   "वैवस्वत",         `Vaivasvata — the 7th of the 14 manvantaras in this kalpa`],
+    ["Mahāyuga",     "अष्टाविंशतितम",  `the 28th of the 71 mahayugas in this manvantara`],
+    ["Yuga",         "कलियुग",         `Kali, the fourth yuga of this mahayuga — ${ORDD[pada4][2]} pāda`],
+    ["Kali year",    "",               `${kaliYr.toLocaleString()} of the 432,000 Kali runs for`],
+    ["Saṁvatsara",   samv[0],          `${samv[1]} — number ${sIdx + 1} of the sixty-year cycle`],
     ["Ayana",        ayan[4],          ayan[3]],
     ["Ṛtu",          rit[0],           `${rit[2]} — the season of two solar months`],
     ["Māsa",         LUNAR[amanta][0], `${LUNAR[amanta][1]} by the new moon, ${
                                         LUNAR[purnimanta][1]} by the full`],
-    ["Solar month",  RASHI[rash][0],   `${RASHI[rash][2]} — ${sSid.toFixed(2)}° sidereal${
-                                        rash === 8 ? `, Mārgazhi day ${margazhiDayNo} of 30` : ""}`],
     ["Pakṣa",        pak[0],           `the ${pak[3]} fortnight`],
-    ["Tithi",        tit[3],           `${tit[2]} — the ${ord(ti + 1)} of the thirty`],
+    ["Tithi",        tit[3],           `${tit[2]} — the ${ord(ti + 1)} of the thirty lunar days`],
     ["Vāsara",       VARA[wd][0],      VARA[wd][2]],
     ["Nakṣatra",     NAK[nk][0],       `${NAK[nk][2]}, pāda ${pada}`],
-    ["Yoga",         yog[0],           `${yog[1]} — of the twenty-seven`],
-    ["Karaṇa",       kar[0],           `${kar[1]} — this half of the tithi`],
+    ["Yoga",         yog[0],           `${yog[1]} — one of the twenty-seven yogas`],
+    ["Karaṇa",       kar[0],           `${kar[1]} — the karana filling this half-tithi`],
     ["And so, today", "अद्य",          `${now.toLocaleDateString(undefined, { weekday:"long",
                        year:"numeric", month:"long", day:"numeric" })} — ${
                        String(Math.floor(NOW_H)).padStart(2,"0")}:${
@@ -811,11 +803,4 @@ function finish() {
   $("#skGrid").innerHTML = rows.map(([lb, dv, en], i) =>
     `<div class="skrow${i === rows.length - 1 ? " arrive" : ""}"><span class="sk">${lb}</span>
        ${dv ? `<span class="dv">${dv}</span>` : ""}<span class="en">${en}</span></div>`).join("");
-
-  $("#skNote").innerHTML =
-    `Everything down to the yuga comes from counting, and holds all year. The tithi,
-     nakṣatra, yoga and karaṇa come from where the Sun and Moon stand at this moment,
-     read against the Lahiri ayanāṁśa of ${ay.toFixed(3)}°, so they turn over during the
-     day. Your own panchāngam has the hour of each turn. The place is set in
-     <code>SANKALPA_PLACE</code>.`;
 })();
