@@ -5,7 +5,11 @@ A single page for Margazhi chanting, in three parts.
 **Margazhi 10** — one Margazhi, two paths: ten portrait cards comparing the
 Thiruppavai sung to Vishnu with the Thiruvempavai sung to Shiva. Door 1 opens
 first; each one unlocks the next, and an opened door keeps its card as the tile.
-Progress is remembered in the browser.
+
+A card opens as a picture on its own, since the artwork carries its own words.
+The அ button in the top corner calls up the title, the Tamil and the gloss
+underneath it — `title`, `tamil` and `text` in `DOORS`. That choice is kept
+for the next door, along with progress, in the browser.
 
 **Brahma's Clock** — a 24-hour dial. A kalpa is his waking day and his night
 is another of equal length, so one full turn of the face is 8.64 billion years:

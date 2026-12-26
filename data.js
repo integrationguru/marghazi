@@ -8,9 +8,9 @@
 const MARGAZHI_START = "2026-12-16";
 
 /* ---------------- 1. The ten doors ----------------
-   The cards carry their own words, so the modal shows the picture and
-   nothing else. `title` still names the tile; `tamil` and `text` are kept
-   here for reference and are not displayed. */
+   A card opens as a picture on its own. The \u0b85 button in the corner calls
+   up `title`, `tamil` and `text` underneath it, and that choice is kept for
+   the next door. */
 const DOORS = [
   {
     n: 1,

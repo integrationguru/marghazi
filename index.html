@@ -106,7 +106,14 @@
 <div class="modal" id="modal" hidden>
   <div class="modalbox" role="dialog" aria-modal="true">
     <button class="close" id="modalClose" aria-label="Close">×</button>
+    <button class="words" id="modalWords" aria-pressed="false"
+            aria-controls="modalText" aria-label="Show the words">அ</button>
     <div class="modalimg"><img id="modalImg" alt=""></div>
+    <div class="modaltext" id="modalText" hidden>
+      <h3 id="modalTitle"></h3>
+      <p class="mtamil" id="modalTamil"></p>
+      <p id="modalBody"></p>
+    </div>
     <div class="modalnav">
       <button class="navbtn" id="prevDoor" aria-label="Previous door">←</button>
       <button class="navbtn home" id="modalHome"><span id="modalNum"></span> · Home</button>

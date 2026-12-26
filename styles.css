@@ -279,6 +279,27 @@ code{font-size:.85em;background:rgba(var(--hi-rgb),.07);padding:.1em .4em;border
   font-size:1.6rem;line-height:1;width:2.5rem;height:2.5rem;border-radius:50%;
   cursor:pointer;-webkit-tap-highlight-color:transparent;
 }
+.words{
+  position:absolute;left:.5rem;top:.5rem;z-index:2;
+  background:var(--panel);border:1px solid rgba(var(--gold-rgb),.5);color:var(--gold);
+  font-family:var(--tamil);font-size:1.15rem;line-height:1;
+  width:2.5rem;height:2.5rem;border-radius:50%;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.words[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:var(--on-fill)}
+.modaltext{padding:1.1rem 1.3rem .2rem;text-align:center}
+.modaltext h3{
+  font-family:var(--serif);font-size:1.5rem;font-weight:600;
+  color:var(--gold);margin:0;
+}
+.modaltext .mtamil{
+  font-family:var(--tamil);font-weight:600;font-size:1rem;
+  color:var(--gold-soft);margin:.35rem 0 .7rem;
+}
+.modaltext p:last-child{
+  font-family:var(--sans);font-size:.95rem;line-height:1.7;color:var(--ink);margin:0;
+}
+.modaltext em{color:var(--gold-soft);font-style:italic}
 .modalimg{background:var(--panel);line-height:0;border-radius:15px 15px 0 0;overflow:hidden}
 .modalimg img{width:100%;max-width:100%;height:auto;display:block}
 .modalnav{

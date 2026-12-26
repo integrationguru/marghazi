@@ -96,17 +96,35 @@ function openDoor(n) {
   opened.add(n); saveDoors();
 
   $("#modalNum").textContent = String(n).padStart(2, "0");
+  $("#modalTitle").textContent = d.title;
+  $("#modalTamil").textContent = d.tamil || "";
+  $("#modalBody").innerHTML = d.text || "";
 
   const img = $("#modalImg");
   img.alt = d.title;
   img.onerror = () => { img.onerror = null; img.src = placeholder(d); };
   img.src = d.img;
 
+  showWords(wordsOn);                  // whatever the reader last chose, kept
   $("#prevDoor").disabled = n <= 1;
   $("#nextDoor").disabled = n >= DOORS.length;
   $("#modal").hidden = false;
   renderDoors();
 }
+
+/* The card carries its own words, so the picture opens on its own. The
+   reader can call the writing up, and the choice sticks across doors. */
+const WORDS_KEY = "marghazi.words";
+let wordsOn = localStorage.getItem(WORDS_KEY) === "1";
+function showWords(on) {
+  wordsOn = on;
+  $("#modalText").hidden = !on;
+  const b = $("#modalWords");
+  b.setAttribute("aria-pressed", String(on));
+  b.setAttribute("aria-label", on ? "Hide the words" : "Show the words");
+  localStorage.setItem(WORDS_KEY, on ? "1" : "0");
+}
+$("#modalWords").addEventListener("click", () => showWords(!wordsOn));
 
 /* Inline SVG stand-in until real photographs are dropped into images/ */
 function placeholder(d) {
