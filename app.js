@@ -8,10 +8,19 @@ const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 /* ───────────────── daylight / night ───────────────── */
 const THEME_KEY = "marghazi.theme";
 var clockReady = false;            // the dial cannot repaint until its constants exist
+/* drawn rather than set in an emoji font, so the moon can be plain white */
+const MOON_SVG = `<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+  <path fill="currentColor" d="M21.1 14.4A9.1 9.1 0 1 1 9.6 2.9a7.3 7.3 0 0 0 11.5 11.5Z"/></svg>`;
+const SUN_SVG = `<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+  <circle cx="12" cy="12" r="4.6" fill="currentColor"/>
+  <g stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+    <path d="M12 1.7v2.8M12 19.5v2.8M1.7 12h2.8M19.5 12h2.8
+             M4.7 4.7 6.7 6.7M17.3 17.3l2 2M19.3 4.7l-2 2M6.7 17.3l-2 2"/>
+  </g></svg>`;
 function setTheme(t) {
   document.body.dataset.theme = t;
   localStorage.setItem(THEME_KEY, t);
-  $("#themeBtn").textContent = t === "day" ? "\u{1F319}" : "\u2600\uFE0F";
+  $("#themeBtn").innerHTML = t === "day" ? MOON_SVG : SUN_SVG;
   if (clockReady) drawClock();     // the dial paints from these colours
 }
 setTheme(localStorage.getItem(THEME_KEY) || "day");

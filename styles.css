@@ -457,6 +457,12 @@ code{font-size:.85em;background:rgba(var(--hi-rgb),.07);padding:.1em .4em;border
   -webkit-tap-highlight-color:transparent;
 }
 .themebtn:hover{background:var(--panel-2)}
+/* the moon reads as night itself: white on black */
+body[data-theme="day"] .themebtn{
+  background:#0d0a12;border-color:#0d0a12;color:#fff;
+}
+body[data-theme="day"] .themebtn:hover{background:#221c2e;border-color:#221c2e}
+body[data-theme="night"] .themebtn{color:var(--gold)}
 @media(max-width:480px){ .themebtn{top:14px;right:14px;width:38px;height:38px} }
 
 footer{
