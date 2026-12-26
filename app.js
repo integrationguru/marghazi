@@ -474,10 +474,9 @@ $("#zooms").innerHTML = ZOOMS.map(z => {
 
   $("#deep").innerHTML = `
     <h3 class="deephead">Older than this morning</h3>
-    <p class="deeplede">The Big Bang was <strong>13.8 billion</strong> years ago, which falls in
-      the night before the previous day of Brahma — the dial parks it outside the rim, a whole
-      turn back. The Earth formed <strong>4.54 billion</strong> years ago, during the night that
-      ended when this day began, and the dial pins it at <strong>22:52</strong>.</p>
+    <p class="deeplede">The Big Bang was <strong>13.8 billion</strong> years ago, in the night
+      before the previous day of Brahma. The Earth formed <strong>4.54 billion</strong> years ago,
+      during the night that ended when this day began.</p>
     <div class="ziterms">${rows}</div>`;
 })();
 
